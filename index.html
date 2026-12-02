@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découvrir l'islam</title>
+<meta name="description" content="Application pédagogique pour découvrir l'islam : croyances, piliers, histoire, Coran, leçons, quiz, résumés et faits.">
+<meta name="theme-color" content="#0f5f4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5f4f'/%3E%3Cpath d='M38 14a18 18 0 1 0 0 36 14 14 0 1 1 0-36z' fill='%23e9c46a'/%3E%3Cpath d='M44 26l2 5 5 .4-4 3.2 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.2 5-.4z' fill='%23e9c46a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f0;--surface:#ffffff;--surface2:#f2ede1;--ink:#1d2622;--muted:#5b675f;--line:#e3dccb;
+  --accent:#0f5f4f;--accent-ink:#ffffff;--accent-soft:#dcefe8;--gold:#b7862b;--gold-soft:#f7ecd2;
+  --ok:#1f7a4a;--ko:#b3402f;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(30,40,30,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1513;--surface:#17201d;--surface2:#1e2925;--ink:#e8efe9;--muted:#9fb0a7;--line:#2c3a35;
+    --accent:#4fb79b;--accent-ink:#06231c;--accent-soft:#1c3a32;--gold:#e0b45a;--gold-soft:#3a3020;
+    --ok:#5cc28a;--ko:#ec7b67;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1513;--surface:#17201d;--surface2:#1e2925;--ink:#e8efe9;--muted:#9fb0a7;--line:#2c3a35;
+  --accent:#4fb79b;--accent-ink:#06231c;--accent-soft:#1c3a32;--gold:#e0b45a;--gold-soft:#3a3020;
+  --ok:#5cc28a;--ko:#ec7b67;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.2;font-weight:600;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 .8em}
+a{color:var(--accent)}
+.ar{font-family:Amiri,"Traditional Arabic","Geeza Pro","Noto Naskh Arabic",serif;direction:rtl;font-size:1.55rem;line-height:2.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand svg{flex:none}
+.spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;height:38px;min-width:38px;padding:0 10px;cursor:pointer;font:inherit;font-size:.9rem}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0 10px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);padding:7px 13px;border-radius:999px;font-weight:500;font-size:.93rem;border:1px solid transparent}
+nav.tabs a:hover{color:var(--ink);background:var(--surface2)}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+main{padding:28px 0 60px}
+section.page{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lead{font-size:1.1rem;color:var(--muted);max-width:720px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:.35em}
+.card.link{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s;display:block}
+.card.link:hover{transform:translateY(-2px);border-color:var(--accent)}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;margin-bottom:28px}
+.hero .art{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .art{max-width:340px}}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-bottom:8px}
+blockquote.verse{margin:0;padding:16px 18px;border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0}
+blockquote.verse .ref{display:block;margin-top:6px;font-size:.85rem;color:var(--muted);font-style:normal}
+.section-head{margin:34px 0 14px}
+.note{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--muted);background:var(--surface)}
+/* timeline */
+.tl-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:2px solid var(--line)}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl-item.p-prophete::before{border-color:var(--gold)}
+.tl-date{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.period-bars{display:grid;gap:6px;margin:8px 0 24px}
+.pbar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:.85rem}
+.pbar .track{position:relative;height:18px;background:var(--surface2);border-radius:6px}
+.pbar .fill{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--accent);opacity:.85}
+.pbar .fill.g{background:var(--gold)}
+@media (max-width:520px){.pbar{grid-template-columns:1fr;gap:2px}}
+/* table */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=search],select{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;min-width:0}
+input[type=search]{flex:1 1 220px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:600;position:sticky;top:0}
+td.n{font-variant-numeric:tabular-nums;color:var(--muted);width:44px}
+td .ar{font-size:1.25rem;line-height:1.4}
+tr:last-child td{border-bottom:0}
+/* lessons */
+.lesson-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.lesson-layout{grid-template-columns:1fr}}
+.lesson-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:120px}
+@media (max-width:760px){.lesson-list{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.lesson-list button{flex:none;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:.92rem;cursor:pointer}
+.lesson-list button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lesson-list button .done{color:var(--ok);font-weight:700}
+.retenir{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin-top:14px}
+.retenir ul{margin:.3em 0 0;padding-left:1.2em}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* quiz */
+.quiz{max-width:720px}
+.progress{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0 18px}
+.progress > div{height:100%;background:var(--accent);transition:width .3s}
+.options{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.explain{border-left:4px solid var(--accent);background:var(--surface2);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:14px}
+.score{font-family:Fraunces,Georgia,serif;font-size:3rem;color:var(--accent);line-height:1}
+/* flashcards */
+.flash{perspective:900px;height:170px;cursor:pointer}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--surface);box-shadow:var(--shadow)}
+.flash .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.flash .face strong{font-size:1.15rem}
+/* visuals */
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+svg text{font-family:Inter,system-ui,sans-serif}
+.facts .card{display:flex;flex-direction:column}
+.facts .src{margin-top:auto;padding-top:8px;font-size:.8rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
+dl.gloss dt{font-weight:700;color:var(--accent)}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:8px}}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+@media print{header.top,footer,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#accueil" aria-label="Accueil">
+        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M38 14a18 18 0 1 0 0 36 14 14 0 1 1 0-36z" fill="#e9c46a"/><path d="M44 26l2 5 5 .4-4 3.2 1.3 5-4.3-2.8-4.3 2.8 1.3-5-4-3.2 5-.4z" fill="#e9c46a"/></svg>
+        <span>Découvrir l'islam</span>
+      </a>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Changer le thème">◐ Thème</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#accueil">Accueil</a>
+      <a href="#comprendre">Comprendre</a>
+      <a href="#histoire">Histoire</a>
+      <a href="#coran">Coran</a>
+      <a href="#lecons">Leçons</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#resumes">Résumés</a>
+      <a href="#visuels">Visuels</a>
+      <a href="#faits">Faits</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= ACCUEIL ================= -->
+<section class="page" id="p-accueil" data-page="accueil">
+  <div class="hero">
+    <div>
+      <div class="kicker">Application pédagogique</div>
+      <h1>Découvrir l'islam, simplement et avec rigueur</h1>
+      <p class="lead">Croyances, pratiques, histoire, Coran : une présentation claire, neutre et sourcée, pour comprendre la deuxième religion du monde par le nombre de fidèles.</p>
+      <div class="row" style="margin-top:16px">
+        <a class="btn" href="#comprendre">Commencer</a>
+        <a class="btn ghost" href="#quiz">Faire le quiz</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 260">
+        <defs>
+          <pattern id="geo" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M20 2 L38 20 L20 38 L2 20Z M20 10 L30 20 L20 30 L10 20Z" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".45"/>
+          </pattern>
+        </defs>
+        <rect width="320" height="260" rx="16" fill="var(--accent-soft)"/>
+        <rect width="320" height="260" rx="16" fill="url(#geo)"/>
+        <g transform="translate(160 150)">
+          <path d="M-70 60 V-10 Q-70 -60 0 -78 Q70 -60 70 -10 V60Z" fill="var(--accent)"/>
+          <path d="M-40 60 V10 Q-40 -18 0 -28 Q40 -18 40 10 V60Z" fill="var(--surface)" opacity=".92"/>
+          <rect x="-112" y="-60" width="14" height="120" rx="3" fill="var(--accent)"/>
+          <path d="M-114 -60 L-105 -82 L-96 -60Z" fill="var(--gold)"/>
+          <rect x="98" y="-60" width="14" height="120" rx="3" fill="var(--accent)"/>
+          <path d="M96 -60 L105 -82 L114 -60Z" fill="var(--gold)"/>
+          <path d="M6 -98a10 10 0 1 0 0 20 8 8 0 1 1 0-20z" fill="var(--gold)"/>
+          <rect x="-125" y="60" width="250" height="8" rx="3" fill="var(--gold)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <a class="card link" href="#comprendre"><div class="kicker">Bases</div><h3>Comprendre</h3><p class="muted small">Les 6 piliers de la foi, les 5 piliers de la pratique, les grands courants.</p></a>
+    <a class="card link" href="#histoire"><div class="kicker">Frise</div><h3>Histoire</h3><p class="muted small">De la révélation à La Mecque aux grands empires et au monde contemporain.</p></a>
+    <a class="card link" href="#coran"><div class="kicker">Texte sacré</div><h3>Coran</h3><p class="muted small">Structure, compilation, versets clés et la liste des 114 sourates.</p></a>
+    <a class="card link" href="#lecons"><div class="kicker">Parcours</div><h3>Leçons</h3><p class="muted small">8 leçons courtes, avec l'essentiel à retenir.</p></a>
+    <a class="card link" href="#quiz"><div class="kicker">Tester</div><h3>Quiz</h3><p class="muted small">Questions corrigées et expliquées, par thème.</p></a>
+    <a class="card link" href="#resumes"><div class="kicker">Réviser</div><h3>Résumés et cartes</h3><p class="muted small">Fiches synthèse imprimables et cartes mémoire.</p></a>
+    <a class="card link" href="#visuels"><div class="kicker">Infographies</div><h3>Visuels</h3><p class="muted small">Piliers, prières, étapes du pèlerinage, répartition des sourates.</p></a>
+    <a class="card link" href="#faits"><div class="kicker">Le saviez-vous ?</div><h3>Faits</h3><p class="muted small">Chiffres, sciences, langue, calendrier : des faits vérifiables.</p></a>
+  </div>
+
+  <div class="section-head"><h2>L'islam en quelques mots</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <p>Le mot <strong>islam</strong> (<span class="ar" style="font-size:1.2rem">إسلام</span>) signifie en arabe « soumission » ou « remise de soi » à Dieu ; il est apparenté à la racine <em>s-l-m</em>, qui évoque aussi la paix (<em>salām</em>). Celui qui pratique l'islam est appelé <strong>musulman</strong> (<em>muslim</em>).</p>
+      <p>C'est une religion <strong>monothéiste</strong>, apparue au VII<sup>e</sup> siècle en Arabie, à La Mecque puis à Médine, avec la prédication du prophète <strong>Muhammad</strong>. Elle se rattache à la lignée d'Abraham, comme le judaïsme et le christianisme.</p>
+    </div>
+    <div class="card">
+      <h3>Repères chiffrés</h3>
+      <ul>
+        <li>Environ <strong>2 milliards</strong> de fidèles, soit à peu près un quart de l'humanité.</li>
+        <li>Le pays qui compte le plus de musulmans est l'<strong>Indonésie</strong>.</li>
+        <li>Moins de 20 % des musulmans sont arabes ; la majorité vit en Asie.</li>
+        <li>Le Coran compte <strong>114 sourates</strong> et <strong>6 236 versets</strong> (selon la numérotation la plus répandue).</li>
+      </ul>
+      <p class="small muted">Sources : Pew Research Center, édition du Coran dite « du Caire » (1924).</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:20px">Cette application a une visée <strong>pédagogique et descriptive</strong>. Elle présente les croyances et pratiques telles que les musulmans les décrivent, ainsi que les repères historiques admis par les historiens. Elle ne remplace ni l'enseignement d'un spécialiste ni la lecture des sources. Les traductions du Coran sont des traductions du sens : seul le texte arabe est considéré comme le Coran par les musulmans.</p>
+</section>
+
+<!-- ================= COMPRENDRE ================= -->
+<section class="page" id="p-comprendre" data-page="comprendre" hidden>
+  <div class="kicker">Comprendre</div>
+  <h1>Croyances et pratiques</h1>
+  <p class="lead">Un récit célèbre, le « hadith de Gabriel », résume la religion en trois niveaux : la pratique (<em>islam</em>), la foi (<em>imān</em>) et l'excellence spirituelle (<em>iḥsān</em>).</p>
+  <blockquote class="verse">« L'excellence (<em>iḥsān</em>), c'est que tu adores Dieu comme si tu Le voyais ; car si tu ne Le vois pas, Lui te voit. »<span class="ref">Hadith rapporté par Muslim, Ṣaḥīḥ, livre de la foi, n° 8 (traduction du sens).</span></blockquote>
+
+  <div class="section-head"><h2>Les 5 piliers de l'islam (la pratique)</h2></div>
+  <div class="grid g3" id="piliers"></div>
+
+  <div class="section-head"><h2>Les 6 piliers de la foi (les croyances)</h2></div>
+  <div class="grid g3" id="foi"></div>
+
+  <div class="section-head"><h2>Les sources de l'islam</h2></div>
+  <div class="grid g2">
+    <div class="card"><div class="num">1</div><h3>Le Coran</h3><p>Pour les musulmans, la parole de Dieu révélée à Muhammad par l'ange Gabriel (<em>Jibrīl</em>) entre 610 et 632 environ. C'est la source première de la foi et du droit.</p></div>
+    <div class="card"><div class="num">2</div><h3>La Sunna</h3><p>La tradition du Prophète : ses paroles, ses actes et ses approbations, transmis par les <strong>hadiths</strong>. Les recueils les plus réputés chez les sunnites sont ceux d'al-Bukhārī et de Muslim (IX<sup>e</sup> siècle).</p></div>
+    <div class="card"><div class="num">3</div><h3>Le consensus (<em>ijmāʿ</em>)</h3><p>L'accord des savants sur une question, considéré comme source de droit par la plupart des écoles.</p></div>
+    <div class="card"><div class="num">4</div><h3>Le raisonnement analogique (<em>qiyās</em>)</h3><p>Déduire la règle d'un cas nouveau à partir d'un cas traité dans les textes, en raison d'une cause commune. On parle plus largement d'<em>ijtihād</em>, l'effort d'interprétation.</p></div>
+  </div>
+
+  <div class="section-head"><h2>Les grands courants</h2></div>
+  <div class="grid g3">
+    <div class="card"><span class="pill">≈ 85 à 90 %</span><h3 style="margin-top:8px">Sunnisme</h3><p class="small">Se réfère à la Sunna et au consensus de la communauté. Reconnaît la légitimité des quatre premiers califes. Quatre grandes écoles juridiques : <strong>hanafite, malikite, chaféite, hanbalite</strong>. L'école malikite domine en Afrique du Nord et de l'Ouest.</p></div>
+    <div class="card"><span class="pill">≈ 10 à 15 %</span><h3 style="margin-top:8px">Chiisme</h3><p class="small">De <em>shīʿat ʿAlī</em>, « le parti d'Ali ». Considère qu'Ali, cousin et gendre du Prophète, et ses descendants (les imams) devaient guider la communauté. Branche majoritaire : les duodécimains (Iran, Irak, Liban…). École juridique : jaʿfarite.</p></div>
+    <div class="card"><span class="pill">&lt; 1 %</span><h3 style="margin-top:8px">Ibadisme</h3><p class="small">Courant ancien, distinct des deux autres, majoritaire à Oman et présent à Djerba (Tunisie), dans le Mzab (Algérie) et à Zanzibar.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:8px">Le <strong>soufisme</strong> n'est pas un courant à part : c'est la dimension mystique et spirituelle de l'islam, présente chez les sunnites comme chez les chiites, souvent organisée en confréries (<em>ṭarīqa</em>), par exemple la Qadiriyya, la Tijaniyya ou la Mouridiyya au Sénégal.</p>
+
+  <div class="section-head"><h2>Vie religieuse</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>La mosquée</h3><p class="small">Lieu de prière (<em>masjid</em>, « lieu où l'on se prosterne »). On y trouve le <strong>miḥrāb</strong> (niche indiquant la direction de La Mecque, la <em>qibla</em>), le <strong>minbar</strong> (chaire du prêche du vendredi) et souvent un <strong>minaret</strong> d'où est lancé l'appel à la prière (<em>adhān</em>). L'islam sunnite n'a pas de clergé hiérarchisé : l'imam est celui qui dirige la prière.</p></div>
+    <div class="card"><h3>Les deux grandes fêtes</h3><p class="small"><strong>ʿĪd al-Fiṭr</strong> : fête de la rupture du jeûne, à la fin du mois de ramadan.<br><strong>ʿĪd al-Aḍḥā</strong> (Tabaski en Afrique de l'Ouest) : fête du sacrifice, le 10 dhū l-ḥijja, pendant le pèlerinage, en mémoire du sacrifice d'Abraham.</p></div>
+    <div class="card"><h3>Le calendrier hégirien</h3><p class="small">Calendrier <strong>lunaire</strong> de 12 mois (354 ou 355 jours). Il commence en 622, année de l'Hégire. Les fêtes avancent donc d'environ 11 jours chaque année par rapport au calendrier grégorien.</p></div>
+    <div class="card"><h3>Le vendredi</h3><p class="small">Jour de la grande prière collective de midi (<em>ṣalāt al-jumuʿa</em>), précédée d'un sermon (<em>khuṭba</em>). Ce n'est pas un jour de repos obligatoire au sens du sabbat.</p></div>
+  </div>
+
+  <div class="section-head"><h2>Petit glossaire</h2></div>
+  <div class="card"><dl class="gloss" id="glossaire"></dl></div>
+</section>
+
+<!-- ================= HISTOIRE ================= -->
+<section class="page" id="p-histoire" data-page="histoire" hidden>
+  <div class="kicker">Histoire</div>
+  <h1>Périodes importantes</h1>
+  <p class="lead">Quatorze siècles d'histoire en repères. Les dates des premières années sont approximatives : elles viennent de sources écrites un à deux siècles après les faits, et les historiens les discutent.</p>
+
+  <h2 class="section-head">Les grandes périodes</h2>
+  <div class="card"><div class="period-bars" id="periodBars"></div><p class="small muted" style="margin:0">Échelle de 570 à 2025. Les dynasties se chevauchent : le monde musulman n'a plus été uni politiquement après le VIII<sup>e</sup> siècle.</p></div>
+
+  <h2 class="section-head">Frise chronologique</h2>
+  <div class="tl-filters noprint" id="tlFilters"></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ================= CORAN ================= -->
+<section class="page" id="p-coran" data-page="coran" hidden>
+  <div class="kicker">Le Coran</div>
+  <h1>Le livre sacré de l'islam</h1>
+  <p class="lead"><em>Al-Qurʾān</em> signifie « la récitation ». Pour les musulmans, c'est la parole de Dieu, révélée en arabe au prophète Muhammad pendant environ 23 ans.</p>
+
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><div class="score" style="font-size:2.2rem">114</div><p class="muted small">sourates (chapitres)</p></div>
+    <div class="card"><div class="score" style="font-size:2.2rem">6 236</div><p class="muted small">versets (<em>āyāt</em>), numérotation de Kūfa</p></div>
+    <div class="card"><div class="score" style="font-size:2.2rem">30</div><p class="muted small">parties (<em>juzʾ</em>) pour la lecture, notamment pendant ramadan</p></div>
+  </div>
+
+  <div class="section-head"><h2>Comment le Coran est organisé</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Un ordre qui n'est pas chronologique</h3><p class="small">Après la courte sourate d'ouverture (<em>al-Fātiḥa</em>), les sourates sont classées, en gros, de la plus longue à la plus courte. La première révélée (selon la tradition, le début de la sourate 96) se trouve donc vers la fin du livre.</p></div>
+    <div class="card"><h3>Mecquoises et médinoises</h3><p class="small">Les sourates <strong>mecquoises</strong> (avant 622) insistent sur l'unicité de Dieu, la Résurrection et les récits des prophètes. Les sourates <strong>médinoises</strong> (après 622) contiennent davantage de règles pour la communauté : prière, jeûne, mariage, héritage, relations avec les autres groupes.</p></div>
+    <div class="card"><h3>La compilation</h3><p class="small">Selon la tradition, le texte fut d'abord mémorisé et noté sur des supports variés, puis rassemblé sous le calife Abū Bakr. Le calife <strong>ʿUthmān</strong> (644-656) fit établir une version de référence et en envoya des copies dans les grandes villes. Des manuscrits anciens, comme celui de Birmingham, ont été datés par carbone 14 du VII<sup>e</sup> siècle.</p></div>
+    <div class="card"><h3>Récitation et lectures</h3><p class="small">Le Coran est d'abord récité, selon des règles de diction (<em>tajwīd</em>). Il existe plusieurs « lectures » (<em>qirāʾāt</em>) reconnues : celle de Ḥafṣ est la plus répandue dans le monde ; celle de Warsh est courante au Maghreb et en Afrique de l'Ouest. Ceux qui le connaissent par cœur sont appelés <em>ḥāfiẓ</em>.</p></div>
+  </div>
+
+  <div class="section-head"><h2>Quelques passages clés</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Al-Fātiḥa, « L'Ouverture » (sourate 1)</h3>
+      <p class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</p>
+      <p class="small">« Au nom de Dieu, le Tout Miséricordieux, le Très Miséricordieux. Louange à Dieu, Seigneur des mondes, le Tout Miséricordieux, le Très Miséricordieux, Maître du Jour du Jugement. C'est Toi que nous adorons, et c'est Toi dont nous implorons le secours. Guide-nous sur le droit chemin, le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui ont encouru Ta colère, ni des égarés. »</p>
+      <p class="small muted">Coran 1:1-7. Récitée dans chaque unité de prière, soit au moins 17 fois par jour.</p>
+    </div>
+    <div class="card">
+      <h3>Al-Ikhlāṣ, « Le Monothéisme pur » (sourate 112)</h3>
+      <p class="ar">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p>
+      <p class="small">« Dis : Il est Dieu, Unique. Dieu, l'Absolu (celui dont tout dépend). Il n'a pas engendré et n'a pas été engendré. Et nul n'est égal à Lui. »</p>
+      <p class="small muted">Coran 112:1-4. Résume la doctrine de l'unicité divine (<em>tawḥīd</em>).</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px" id="versets"></div>
+  <p class="note" style="margin-top:16px">Traductions du sens établies d'après les traductions françaises de référence (notamment Muhammad Hamidullah et Denise Masson) et à vérifier sur un texte de référence, par exemple <a href="https://quran.com/fr" target="_blank" rel="noopener">quran.com</a> ou <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>.</p>
+
+  <div class="section-head"><h2>Les 114 sourates</h2></div>
+  <div class="toolbar">
+    <input type="search" id="sq" placeholder="Rechercher une sourate (nom, sens, numéro)…" aria-label="Rechercher une sourate">
+    <select id="sf" aria-label="Filtrer par période">
+      <option value="">Toutes</option>
+      <option value="M">Mecquoises</option>
+      <option value="Md">Médinoises</option>
+    </select>
+    <span class="small muted" id="scount"></span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>N°</th><th>Nom</th><th>Sens</th><th>Versets</th><th>Période</th></tr></thead>
+      <tbody id="sbody"></tbody>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:8px">Classement mecquois / médinois selon l'édition du Caire (1924). Pour certaines sourates, comme 13 ou 55, les savants divergent.</p>
+</section>
+
+<!-- ================= LECONS ================= -->
+<section class="page" id="p-lecons" data-page="lecons" hidden>
+  <div class="kicker">Parcours</div>
+  <h1>Leçons</h1>
+  <p class="lead">Huit leçons courtes à suivre dans l'ordre. Votre progression est retenue sur cet appareil.</p>
+  <div class="lesson-layout" style="margin-top:18px">
+    <div class="lesson-list" id="lessonList"></div>
+    <article class="card" id="lessonView"></article>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="page" id="p-quiz" data-page="quiz" hidden>
+  <div class="kicker">Tester ses connaissances</div>
+  <h1>Quiz</h1>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<!-- ================= RESUMES ================= -->
+<section class="page" id="p-resumes" data-page="resumes" hidden>
+  <div class="kicker">Réviser</div>
+  <h1>Résumés</h1>
+  <p class="lead">L'essentiel de chaque thème sur une fiche. Bouton « Imprimer » pour en garder une copie papier ou PDF.</p>
+  <div class="row noprint" style="margin:14px 0"><button class="btn ghost" type="button" onclick="window.print()">Imprimer les fiches</button></div>
+  <div class="grid g2" id="fiches"></div>
+
+  <div class="section-head noprint"><h2>Cartes mémoire</h2><p class="muted">Touchez une carte pour la retourner.</p></div>
+  <div class="grid g3 noprint" id="flashcards"></div>
+</section>
+
+<!-- ================= VISUELS ================= -->
+<section class="page" id="p-visuels" data-page="visuels" hidden>
+  <div class="kicker">Infographies</div>
+  <h1>Visuels</h1>
+  <div class="grid g2" style="margin-top:18px">
+    <figure class="card">
+      <h3>Les 5 piliers de l'islam</h3>
+      <svg viewBox="0 0 400 260" role="img" aria-label="Schéma d'un édifice soutenu par cinq colonnes : profession de foi, prière, aumône, jeûne, pèlerinage">
+        <path d="M30 70 L200 18 L370 70Z" fill="var(--accent)"/>
+        <text x="200" y="58" text-anchor="middle" fill="var(--accent-ink)" font-size="15" font-weight="700">ISLAM</text>
+        <rect x="30" y="72" width="340" height="12" fill="var(--gold)"/>
+        <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5">
+          <rect x="44" y="90" width="52" height="128" rx="4"/><rect x="110" y="90" width="52" height="128" rx="4"/><rect x="176" y="90" width="52" height="128" rx="4"/><rect x="242" y="90" width="52" height="128" rx="4"/><rect x="308" y="90" width="52" height="128" rx="4"/>
+        </g>
+        <g font-size="11" fill="var(--ink)" font-weight="600" text-anchor="middle">
+          <text x="70" y="140">1</text><text x="136" y="140">2</text><text x="202" y="140">3</text><text x="268" y="140">4</text><text x="334" y="140">5</text>
+          <text x="70" y="160" font-size="10">Shahāda</text><text x="136" y="160" font-size="10">Ṣalāt</text><text x="202" y="160" font-size="10">Zakāt</text><text x="268" y="160" font-size="10">Ṣawm</text><text x="334" y="160" font-size="10">Ḥajj</text>
+          <text x="70" y="176" font-size="9" font-weight="400" fill="var(--muted)">Foi</text><text x="136" y="176" font-size="9" font-weight="400" fill="var(--muted)">Prière</text><text x="202" y="176" font-size="9" font-weight="400" fill="var(--muted)">Aumône</text><text x="268" y="176" font-size="9" font-weight="400" fill="var(--muted)">Jeûne</text><text x="334" y="176" font-size="9" font-weight="400" fill="var(--muted)">Pèlerinage</text>
+        </g>
+        <rect x="20" y="220" width="360" height="14" rx="3" fill="var(--gold)"/>
+        <rect x="10" y="236" width="380" height="12" rx="3" fill="var(--accent)"/>
+      </svg>
+      <figcaption>Image traditionnelle tirée d'un hadith : « L'islam est bâti sur cinq [piliers]… » (al-Bukhārī n° 8 ; Muslim n° 16).</figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Les 5 prières quotidiennes</h3>
+      <svg viewBox="0 0 400 260" role="img" aria-label="Arc du soleil sur une journée avec les cinq prières : Fajr à l'aube, Dhuhr à midi, Asr l'après-midi, Maghrib au coucher du soleil, Isha la nuit">
+        <rect x="0" y="0" width="400" height="200" rx="12" fill="var(--surface2)"/>
+        <path d="M30 190 Q200 -40 370 190" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="10" y1="190" x2="390" y2="190" stroke="var(--muted)" stroke-width="1.5"/>
+        <g font-size="12" text-anchor="middle" font-weight="700" fill="var(--ink)">
+          <circle cx="45" cy="168" r="9" fill="var(--accent)"/><text x="45" y="150">Fajr</text>
+          <circle cx="200" cy="76" r="13" fill="var(--gold)"/><text x="200" y="54">Ẓuhr</text>
+          <circle cx="292" cy="108" r="10" fill="var(--gold)"/><text x="292" y="88">ʿAṣr</text>
+          <circle cx="362" cy="180" r="9" fill="#d9784f"/><text x="350" y="160">Maghrib</text>
+          <circle cx="385" cy="30" r="7" fill="var(--accent)"/><text x="355" y="34">ʿIshāʾ</text>
+        </g>
+        <g font-size="10.5" fill="var(--muted)" text-anchor="middle">
+          <text x="45" y="214">aube</text><text x="200" y="214">après le zénith</text><text x="292" y="214">après-midi</text><text x="362" y="214">coucher</text>
+        </g>
+        <text x="200" y="244" text-anchor="middle" font-size="11" fill="var(--muted)">Les horaires suivent la course du soleil et changent chaque jour.</text>
+      </svg>
+      <figcaption>Chaque prière se fait en direction de la Kaaba, à La Mecque (la <em>qibla</em>).</figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Les étapes du pèlerinage (Ḥajj)</h3>
+      <svg viewBox="0 0 400 300" role="img" aria-label="Étapes du Hajj du 8 au 13 dhu l-hijja : La Mecque, Mina, Arafat, Muzdalifa, Mina, retour à La Mecque">
+        <g fill="none" stroke="var(--gold)" stroke-width="2.5">
+          <path d="M70 60 L330 60 L330 150 L70 150 Q12 195 70 240 L200 240"/>
+        </g>
+        <g font-size="11" fill="var(--ink)" text-anchor="middle">
+          <circle cx="70" cy="60" r="20" fill="var(--accent)"/><text x="70" y="64" fill="var(--accent-ink)" font-weight="700">1</text>
+          <text x="70" y="98" font-weight="700">La Mecque</text><text x="70" y="112" font-size="9.5" fill="var(--muted)">iḥrām, ṭawāf</text>
+          <circle cx="200" cy="60" r="20" fill="var(--accent)"/><text x="200" y="64" fill="var(--accent-ink)" font-weight="700">2</text>
+          <text x="200" y="98" font-weight="700">Mina</text><text x="200" y="112" font-size="9.5" fill="var(--muted)">8 dhū l-ḥijja</text>
+          <circle cx="330" cy="60" r="20" fill="var(--gold)"/><text x="330" y="64" fill="#1d2622" font-weight="700">3</text>
+          <text x="330" y="30" font-weight="700">ʿArafa</text><text x="372" y="98" font-size="9.5" fill="var(--muted)">9 : station,</text><text x="372" y="110" font-size="9.5" fill="var(--muted)">temps fort</text>
+          <circle cx="330" cy="150" r="20" fill="var(--accent)"/><text x="330" y="154" fill="var(--accent-ink)" font-weight="700">4</text>
+          <text x="330" y="188" font-weight="700">Muzdalifa</text><text x="330" y="202" font-size="9.5" fill="var(--muted)">nuit, cailloux</text>
+          <circle cx="200" cy="150" r="20" fill="var(--accent)"/><text x="200" y="154" fill="var(--accent-ink)" font-weight="700">5</text>
+          <text x="200" y="188" font-weight="700">Mina</text><text x="200" y="202" font-size="9.5" fill="var(--muted)">10 : lapidation, sacrifice</text>
+          <circle cx="70" cy="150" r="20" fill="var(--accent)"/><text x="70" y="154" fill="var(--accent-ink)" font-weight="700">6</text>
+          <text x="70" y="188" font-weight="700">La Mecque</text><text x="70" y="202" font-size="9.5" fill="var(--muted)">ṭawāf, saʿy</text>
+          <circle cx="70" cy="240" r="20" fill="var(--accent)"/><text x="70" y="244" fill="var(--accent-ink)" font-weight="700">7</text>
+          <circle cx="200" cy="240" r="20" fill="var(--accent)"/><text x="200" y="244" fill="var(--accent-ink)" font-weight="700">8</text>
+          <text x="70" y="278" font-weight="700">Mina</text><text x="70" y="292" font-size="9.5" fill="var(--muted)">11-13 : lapidations</text>
+          <text x="200" y="278" font-weight="700">La Mecque</text><text x="200" y="292" font-size="9.5" fill="var(--muted)">ṭawāf d'adieu</text>
+        </g>
+      </svg>
+      <figcaption>Schéma simplifié, non à l'échelle. Le pèlerinage a lieu du 8 au 13 dhū l-ḥijja, dernier mois du calendrier hégirien.</figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Les sourates : mecquoises ou médinoises</h3>
+      <div id="chartSourates"></div>
+      <figcaption>Nombre de sourates et de versets par période (édition du Caire). Les sourates médinoises sont moins nombreuses mais plus longues.</figcaption>
+    </figure>
+
+    <figure class="card" style="grid-column:1/-1">
+      <h3>Expansion et grandes dynasties</h3>
+      <div style="overflow-x:auto"><div id="chartDynasties" style="min-width:560px"></div></div>
+      <figcaption>Durée des principales dynasties (siècles grégoriens). Les capitales indiquées sont les principales.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FAITS ================= -->
+<section class="page" id="p-faits" data-page="faits" hidden>
+  <div class="kicker">Le saviez-vous ?</div>
+  <h1>Faits</h1>
+  <p class="lead">Des faits vérifiables, avec leur source.</p>
+  <div class="row noprint" style="margin:10px 0 18px"><button class="btn" type="button" id="randomFact">Un fait au hasard</button></div>
+  <div id="factFocus" class="card" hidden style="margin-bottom:18px;border-color:var(--gold)"></div>
+  <div class="grid g3 facts" id="facts"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Découvrir l'islam</strong> · application pédagogique, contenu descriptif et neutre.</p>
+    <p>Sources principales : le Coran (édition du Caire, 1924 ; traductions de M. Hamidullah et D. Masson) ; Ṣaḥīḥ d'al-Bukhārī et de Muslim ; <em>Encyclopaedia of Islam</em> (Brill) ; Pew Research Center ; Hugh Kennedy, <em>The Prophet and the Age of the Caliphates</em> ; Ira Lapidus, <em>A History of Islamic Societies</em>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- Thème ---------- */
+var theme=store.get("theme",null);
+if(theme)document.documentElement.setAttribute("data-theme",theme);
+$("#themeBtn").addEventListener("click",function(){
+  var cur=document.documentElement.getAttribute("data-theme");
+  if(!cur){cur=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+  var next=cur==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);store.set("theme",next);
+});
+
+/* ---------- Données ---------- */
+var PILIERS=[
+ {ar:"الشهادة",n:"Shahāda",t:"La profession de foi",d:"Attester qu'il n'y a de divinité que Dieu et que Muhammad est Son messager. La prononcer sincèrement suffit à devenir musulman."},
+ {ar:"الصلاة",n:"Ṣalāt",t:"La prière",d:"Cinq prières par jour à des moments fixés, tourné vers La Mecque, après les ablutions. Elles alternent récitations, inclinaisons et prosternations."},
+ {ar:"الزكاة",n:"Zakāt",t:"L'aumône obligatoire",d:"Chaque année, environ 2,5 % de l'épargne au-delà d'un seuil (le niṣāb) sont donnés aux pauvres et aux catégories prévues par le Coran (9:60)."},
+ {ar:"الصوم",n:"Ṣawm",t:"Le jeûne du ramadan",d:"Pendant le 9e mois lunaire, ne pas manger, boire ni avoir de relations intimes de l'aube au coucher du soleil. Malades, voyageurs, enfants en sont dispensés (2:183-185)."},
+ {ar:"الحج",n:"Ḥajj",t:"Le pèlerinage à La Mecque",d:"Une fois dans sa vie pour qui en a les moyens physiques et financiers (3:97), au mois de dhū l-ḥijja. Il rassemble environ 2 millions de personnes."}
+];
+var FOI=[
+ {n:"Dieu (Allāh)",d:"Un, unique, sans associé ni égal (tawḥīd). « Allāh » est le mot arabe pour Dieu, aussi employé par les chrétiens arabophones."},
+ {n:"Les anges",d:"Créatures de lumière au service de Dieu. Gabriel (Jibrīl) transmet la révélation aux prophètes."},
+ {n:"Les livres révélés",d:"La Torah (Tawrāt) à Moïse, les Psaumes (Zabūr) à David, l'Évangile (Injīl) à Jésus et le Coran à Muhammad."},
+ {n:"Les prophètes",d:"Adam, Noé, Abraham, Moïse, Jésus et bien d'autres ; 25 sont nommés dans le Coran. Muhammad est considéré comme le « sceau des prophètes » (33:40)."},
+ {n:"Le Jour dernier",d:"La Résurrection et le Jugement, où chacun rendra compte de ses actes, puis le Paradis ou l'Enfer."},
+ {n:"Le décret divin (qadar)",d:"Croire que rien n'arrive hors de la connaissance et de la volonté de Dieu, tout en affirmant la responsabilité humaine."}
+];
+var GLOSS=[
+ ["Allāh","Dieu, en arabe."],["Āya","Verset du Coran ; signifie aussi « signe »."],["Sourate","Chapitre du Coran (sūra)."],["Hadith","Récit rapportant une parole ou un acte du Prophète."],["Sunna","Tradition, exemple du Prophète."],["Charia (sharīʿa)","« La voie » : l'ensemble des normes religieuses tirées des textes. Son interprétation humaine s'appelle le fiqh."],["Fiqh","Le droit et la jurisprudence islamiques, élaborés par les savants."],["Fatwa","Avis juridique donné par un savant (mufti) ; il n'est pas contraignant en lui-même."],["Hégire","L'émigration de Muhammad de La Mecque à Médine en 622, point de départ du calendrier musulman."],["Imam","Celui qui dirige la prière ; chez les chiites, guide de la communauté descendant d'Ali."],["Calife","« Successeur » du Prophète à la tête politique de la communauté."],["Oumma","La communauté des croyants."],["Halal / haram","Permis / interdit."],["Jihad","« Effort » : sur soi-même (sens spirituel) ou, dans le droit classique, combat armé soumis à des règles."],["Kaaba","Édifice cubique au centre de la Grande Mosquée de La Mecque, vers lequel les musulmans prient."],["Tawḥīd","L'unicité de Dieu, cœur de la foi."],["Inch'Allah","« Si Dieu le veut »."],["Bismillah","« Au nom de Dieu », formule dite avant d'agir."]
+];
+
+var EVENTS=[
+ {d:"v. 570",p:"prophete",t:"Naissance de Muhammad à La Mecque",x:"Orphelin très jeune, il est élevé par son grand-père puis son oncle Abū Ṭālib, dans la tribu des Quraysh. La tradition fixe sa naissance à « l'année de l'éléphant »."},
+ {d:"v. 595",p:"prophete",t:"Mariage avec Khadīja",x:"Riche commerçante, elle sera la première à croire en son message."},
+ {d:"610",p:"prophete",t:"Première révélation",x:"Dans la grotte de Ḥirāʾ, près de La Mecque, pendant le mois de ramadan. Selon la tradition, l'ange Gabriel lui dit : « Lis ! » (sourate 96)."},
+ {d:"v. 613",p:"prophete",t:"Début de la prédication publique",x:"Le message monothéiste heurte l'aristocratie de La Mecque, qui vit du pèlerinage aux idoles de la Kaaba. Les premiers convertis sont persécutés."},
+ {d:"615",p:"prophete",t:"Émigration en Abyssinie",x:"Un groupe de musulmans trouve refuge auprès du négus (roi) chrétien d'Éthiopie."},
+ {d:"619",p:"prophete",t:"« L'année de la tristesse »",x:"Mort de Khadīja et d'Abū Ṭālib, qui protégeait Muhammad."},
+ {d:"622",p:"prophete",t:"L'Hégire",x:"Muhammad et ses compagnons émigrent à Yathrib, qui devient Médine (« la ville du Prophète »). An 1 du calendrier musulman. Une première communauté politique s'organise."},
+ {d:"624",p:"prophete",t:"Bataille de Badr",x:"Première victoire des musulmans de Médine contre les Mecquois."},
+ {d:"625 – 627",p:"prophete",t:"Batailles de Uḥud et du Fossé",x:"Défaite à Uḥud, puis siège de Médine repoussé grâce à une tranchée."},
+ {d:"628",p:"prophete",t:"Trêve d'al-Ḥudaybiya",x:"Accord de paix avec La Mecque."},
+ {d:"630",p:"prophete",t:"Entrée à La Mecque",x:"La ville se rend presque sans combat. Les idoles de la Kaaba sont détruites."},
+ {d:"632",p:"prophete",t:"Pèlerinage d'adieu et mort du Prophète",x:"Muhammad meurt à Médine. La question de sa succession ouvre une nouvelle période."},
+ {d:"632 – 661",p:"califes",t:"Les quatre premiers califes",x:"Abū Bakr (632-634), ʿUmar (634-644), ʿUthmān (644-656), ʿAlī (656-661). Les sunnites les appellent les « bien guidés » (rāshidūn). Conquêtes rapides : Syrie, Irak, Égypte, Perse."},
+ {d:"v. 650",p:"califes",t:"Version de référence du Coran",x:"Le calife ʿUthmān fait copier un texte unifié et l'envoie dans les grandes villes."},
+ {d:"656 – 661",p:"califes",t:"Première guerre civile (fitna)",x:"Conflit pour le califat entre ʿAlī et Muʿāwiya. Les divisions de cette époque sont à l'origine de la distinction entre sunnites et chiites."},
+ {d:"680",p:"omeyyades",t:"Mort d'al-Ḥusayn à Karbalāʾ",x:"Petit-fils du Prophète, il est tué par les troupes omeyyades. Sa mort est commémorée par les chiites lors de l'Achoura."},
+ {d:"661 – 750",p:"omeyyades",t:"Califat omeyyade (Damas)",x:"Empire de l'Indus à la péninsule Ibérique. L'arabe devient langue de l'administration. Construction du Dôme du Rocher à Jérusalem (691-692)."},
+ {d:"711",p:"omeyyades",t:"Entrée dans la péninsule Ibérique",x:"Début d'al-Andalus, qui durera près de 800 ans."},
+ {d:"750 – 1258",p:"abbassides",t:"Califat abbasside (Bagdad)",x:"Bagdad, fondée en 762, devient l'une des plus grandes villes du monde. Âge d'or des sciences, de la philosophie et des traductions."},
+ {d:"IXe s.",p:"abbassides",t:"La « Maison de la sagesse »",x:"À Bagdad, des savants traduisent en arabe les textes grecs, perses et indiens. Al-Khwārizmī y travaille : son nom a donné le mot « algorithme »."},
+ {d:"756 – 1031",p:"abbassides",t:"Omeyyades de Cordoue",x:"Un survivant omeyyade fonde un émirat en al-Andalus, devenu califat en 929. Cordoue rayonne en Europe."},
+ {d:"909 – 1171",p:"abbassides",t:"Califat fatimide (chiite)",x:"Fonde Le Caire en 969 et la mosquée-université al-Azhar."},
+ {d:"1096 – 1291",p:"abbassides",t:"Les croisades",x:"Expéditions latines au Proche-Orient. Saladin reprend Jérusalem en 1187."},
+ {d:"1258",p:"abbassides",t:"Prise de Bagdad par les Mongols",x:"Fin du califat abbasside de Bagdad. Les Mongols de l'Ilkhanat se convertiront ensuite à l'islam."},
+ {d:"1235 – 1600",p:"empires",t:"Islam en Afrique de l'Ouest",x:"Empires du Mali puis Songhaï. Tombouctou devient un centre d'étude réputé. Pèlerinage fastueux de Mansa Moussa en 1324."},
+ {d:"1299 – 1922",p:"empires",t:"Empire ottoman",x:"Prise de Constantinople (Istanbul) en 1453. Les sultans portent le titre de calife. Empire étendu des Balkans à l'Afrique du Nord."},
+ {d:"1492",p:"empires",t:"Chute de Grenade",x:"Fin du dernier royaume musulman de la péninsule Ibérique."},
+ {d:"1501 – 1736",p:"empires",t:"Empire safavide (Perse)",x:"Le chiisme duodécimain devient religion d'État en Iran."},
+ {d:"1526 – 1857",p:"empires",t:"Empire moghol (Inde)",x:"Construction du Taj Mahal (XVIIe s.)."},
+ {d:"XIXe – XXe s.",p:"contemporain",t:"Colonisation et réformisme",x:"La plupart des pays musulmans passent sous domination européenne. Des penseurs réformistes (al-Afghānī, ʿAbduh) cherchent à concilier islam et modernité."},
+ {d:"1924",p:"contemporain",t:"Abolition du califat",x:"La Turquie de Mustafa Kemal met fin au califat ottoman."},
+ {d:"1945 – 1975",p:"contemporain",t:"Indépendances",x:"Création de nombreux États à majorité musulmane : Indonésie, Pakistan, Maroc, Tunisie, Algérie, Sénégal…"},
+ {d:"Aujourd'hui",p:"contemporain",t:"Une religion mondiale",x:"Environ 2 milliards de musulmans, présents sur tous les continents, dans une grande diversité de cultures et de courants."}
+];
+var PERIODS={prophete:"Le Prophète",califes:"Premiers califes",omeyyades:"Omeyyades",abbassides:"Abbassides",empires:"Grands empires",contemporain:"Époque contemporaine"};
+var BARS=[["Vie du Prophète",570,632,1],["Premiers califes",632,661],["Omeyyades",661,750],["Abbassides",750,1258],["Al-Andalus",711,1492],["Fatimides",909,1171],["Ottomans",1299,1922],["Safavides",1501,1736],["Moghols",1526,1857],["États modernes",1945,2025,1]];
+
+var SOURATES="Al-Fātiḥa|L'Ouverture|7|M;Al-Baqara|La Vache|286|Md;Āl ʿImrān|La Famille de ʿImrān|200|Md;An-Nisāʾ|Les Femmes|176|Md;Al-Māʾida|La Table servie|120|Md;Al-Anʿām|Les Bestiaux|165|M;Al-Aʿrāf|Les Murailles|206|M;Al-Anfāl|Le Butin|75|Md;At-Tawba|Le Repentir|129|Md;Yūnus|Jonas|109|M;Hūd|Hūd|123|M;Yūsuf|Joseph|111|M;Ar-Raʿd|Le Tonnerre|43|Md;Ibrāhīm|Abraham|52|M;Al-Ḥijr|Al-Hijr|99|M;An-Naḥl|Les Abeilles|128|M;Al-Isrāʾ|Le Voyage nocturne|111|M;Al-Kahf|La Caverne|110|M;Maryam|Marie|98|M;Ṭā-Hā|Ṭā-Hā|135|M;Al-Anbiyāʾ|Les Prophètes|112|M;Al-Ḥajj|Le Pèlerinage|78|Md;Al-Muʾminūn|Les Croyants|118|M;An-Nūr|La Lumière|64|Md;Al-Furqān|Le Discernement|77|M;Ash-Shuʿarāʾ|Les Poètes|227|M;An-Naml|Les Fourmis|93|M;Al-Qaṣaṣ|Le Récit|88|M;Al-ʿAnkabūt|L'Araignée|69|M;Ar-Rūm|Les Romains|60|M;Luqmān|Luqmān|34|M;As-Sajda|La Prosternation|30|M;Al-Aḥzāb|Les Coalisés|73|Md;Sabaʾ|Saba|54|M;Fāṭir|Le Créateur|45|M;Yā-Sīn|Yā-Sīn|83|M;Aṣ-Ṣāffāt|Les Rangés|182|M;Ṣād|Ṣād|88|M;Az-Zumar|Les Groupes|75|M;Ghāfir|Le Pardonneur|85|M;Fuṣṣilat|Les Versets détaillés|54|M;Ash-Shūrā|La Consultation|53|M;Az-Zukhruf|L'Ornement|89|M;Ad-Dukhān|La Fumée|59|M;Al-Jāthiya|L'Agenouillée|37|M;Al-Aḥqāf|Al-Ahqaf|35|M;Muḥammad|Muhammad|38|Md;Al-Fatḥ|La Victoire éclatante|29|Md;Al-Ḥujurāt|Les Appartements|18|Md;Qāf|Qāf|45|M;Adh-Dhāriyāt|Qui éparpillent|60|M;Aṭ-Ṭūr|At-Tur (le mont)|49|M;An-Najm|L'Étoile|62|M;Al-Qamar|La Lune|55|M;Ar-Raḥmān|Le Tout Miséricordieux|78|Md;Al-Wāqiʿa|L'Événement|96|M;Al-Ḥadīd|Le Fer|29|Md;Al-Mujādila|La Discussion|22|Md;Al-Ḥashr|L'Exode|24|Md;Al-Mumtaḥana|L'Éprouvée|13|Md;Aṣ-Ṣaff|Le Rang|14|Md;Al-Jumuʿa|Le Vendredi|11|Md;Al-Munāfiqūn|Les Hypocrites|11|Md;At-Taghābun|La Grande Perte|18|Md;Aṭ-Ṭalāq|Le Divorce|12|Md;At-Taḥrīm|L'Interdiction|12|Md;Al-Mulk|La Royauté|30|M;Al-Qalam|La Plume|52|M;Al-Ḥāqqa|Celle qui montre la vérité|52|M;Al-Maʿārij|Les Voies d'ascension|44|M;Nūḥ|Noé|28|M;Al-Jinn|Les Djinns|28|M;Al-Muzzammil|L'Enveloppé|20|M;Al-Muddaththir|Le Revêtu d'un manteau|56|M;Al-Qiyāma|La Résurrection|40|M;Al-Insān|L'Homme|31|Md;Al-Mursalāt|Les Envoyés|50|M;An-Nabaʾ|La Nouvelle|40|M;An-Nāziʿāt|Les Anges qui arrachent les âmes|46|M;ʿAbasa|Il s'est renfrogné|42|M;At-Takwīr|L'Obscurcissement|29|M;Al-Infiṭār|La Rupture|19|M;Al-Muṭaffifīn|Les Fraudeurs|36|M;Al-Inshiqāq|La Déchirure|25|M;Al-Burūj|Les Constellations|22|M;Aṭ-Ṭāriq|L'Astre nocturne|17|M;Al-Aʿlā|Le Très-Haut|19|M;Al-Ghāshiya|L'Enveloppante|26|M;Al-Fajr|L'Aube|30|M;Al-Balad|La Cité|20|M;Ash-Shams|Le Soleil|15|M;Al-Layl|La Nuit|21|M;Aḍ-Ḍuḥā|Le Jour montant|11|M;Ash-Sharḥ|L'Ouverture de la poitrine|8|M;At-Tīn|Le Figuier|8|M;Al-ʿAlaq|L'Adhérence|19|M;Al-Qadr|La Destinée|5|M;Al-Bayyina|La Preuve|8|Md;Az-Zalzala|La Secousse|8|Md;Al-ʿĀdiyāt|Les Coursiers|11|M;Al-Qāriʿa|Le Fracas|11|M;At-Takāthur|La Course aux richesses|8|M;Al-ʿAṣr|Le Temps|3|M;Al-Humaza|Le Calomniateur|9|M;Al-Fīl|L'Éléphant|5|M;Quraysh|Quraysh|4|M;Al-Māʿūn|L'Ustensile|7|M;Al-Kawthar|L'Abondance|3|M;Al-Kāfirūn|Les Infidèles|6|M;An-Naṣr|Le Secours|3|Md;Al-Masad|Les Fibres|5|M;Al-Ikhlāṣ|Le Monothéisme pur|4|M;Al-Falaq|L'Aube naissante|5|M;An-Nās|Les Hommes|6|M"
+ .split(";").map(function(s,i){var p=s.split("|");return {n:i+1,name:p[0],fr:p[1],v:+p[2],per:p[3]}});
+
+var VERSETS=[
+ {t:"La première révélation",q:"« Lis, au nom de ton Seigneur qui a créé, qui a créé l'homme d'une adhérence. Lis ! Ton Seigneur est le Très Généreux, qui a enseigné par la plume, a enseigné à l'homme ce qu'il ne savait pas. »",r:"Coran 96:1-5"},
+ {t:"Pas de contrainte",q:"« Nulle contrainte en religion ! La droiture s'est distinguée de l'égarement. »",r:"Coran 2:256"},
+ {t:"La diversité humaine",q:"« Ô hommes ! Nous vous avons créés d'un mâle et d'une femelle, et Nous avons fait de vous des peuples et des tribus pour que vous vous connaissiez entre vous. Le plus noble d'entre vous, auprès de Dieu, est le plus pieux. »",r:"Coran 49:13"},
+ {t:"La valeur de la vie",q:"« Quiconque tue une personne non coupable d'un meurtre ou d'une corruption sur terre, c'est comme s'il avait tué tous les hommes. Et quiconque lui sauve la vie, c'est comme s'il avait sauvé la vie de tous les hommes. »",r:"Coran 5:32"},
+ {t:"Le jeûne",q:"« Ô vous qui croyez ! On vous a prescrit le jeûne comme on l'a prescrit à ceux d'avant vous ; ainsi atteindrez-vous la piété. »",r:"Coran 2:183"},
+ {t:"La Nuit du Destin",q:"« Nous l'avons fait descendre [le Coran] pendant la Nuit du Destin (al-Qadr). »",r:"Coran 97:1"}
+];
+
+var LECONS=[
+ {t:"Qu'est-ce que l'islam ?",c:"<p>L'islam est une religion monothéiste née au VII<sup>e</sup> siècle dans la péninsule Arabique. Son message central est simple : il n'y a qu'un seul Dieu, créateur de l'univers, et l'être humain est appelé à Le reconnaître et à vivre selon Sa volonté.</p><p>Les musulmans considèrent que ce message n'est pas nouveau : il aurait été transmis par une longue chaîne de prophètes, d'Adam à Jésus, et confirmé une dernière fois par Muhammad. C'est pourquoi l'islam se présente comme la continuation de la foi d'Abraham.</p><p>Le mot « islam » vient de la racine arabe <em>s-l-m</em>, qui exprime l'idée de remise de soi, de paix et d'intégrité.</p>",k:["Religion monothéiste née au VIIe siècle en Arabie.","Se rattache à Abraham et aux prophètes bibliques.","« Islam » : remise de soi à Dieu ; « musulman » : celui qui s'y remet."]},
+ {t:"Le prophète Muhammad",c:"<p>Muhammad naît vers 570 à La Mecque, ville commerçante et lieu de pèlerinage autour de la Kaaba. Orphelin, il devient marchand et épouse Khadīja.</p><p>Vers 40 ans, en 610, il reçoit selon la tradition la première révélation dans une grotte près de La Mecque. Sa prédication contre le culte des idoles provoque l'hostilité des notables. En 622, il émigre à Médine : c'est l'<strong>Hégire</strong>, début du calendrier musulman.</p><p>À Médine, il dirige une communauté à la fois religieuse et politique. Il revient à La Mecque en 630 et meurt en 632. Pour les musulmans, il est un modèle de comportement, mais il n'est pas divinisé : il est un homme et un messager.</p>",k:["Né vers 570, mort en 632.","610 : première révélation ; 622 : Hégire vers Médine.","Messager et modèle, mais pas un être divin."]},
+ {t:"Les cinq piliers",c:"<p>La pratique de l'islam repose sur cinq actes fondamentaux, cités dans un hadith célèbre :</p><ol><li><strong>La profession de foi</strong> (shahāda) : « Il n'y a de divinité que Dieu, et Muhammad est le messager de Dieu ».</li><li><strong>La prière</strong> (ṣalāt), cinq fois par jour.</li><li><strong>L'aumône</strong> (zakāt), une part de ses biens donnée aux plus démunis.</li><li><strong>Le jeûne</strong> (ṣawm) du mois de ramadan.</li><li><strong>Le pèlerinage</strong> (ḥajj) à La Mecque, une fois dans sa vie si on le peut.</li></ol><p>Ces piliers combinent une dimension personnelle (la relation à Dieu) et une dimension collective (la solidarité, la communauté).</p>",k:["Shahāda, ṣalāt, zakāt, ṣawm, ḥajj.","Le pèlerinage et l'aumône dépendent des moyens de chacun.","Ils unissent foi personnelle et vie communautaire."]},
+ {t:"Les croyances",c:"<p>La foi (<em>imān</em>) comprend six articles : croire en Dieu, en Ses anges, en Ses livres révélés, en Ses prophètes, au Jour dernier et au décret divin.</p><p>Le cœur de la foi est le <strong>tawḥīd</strong>, l'unicité absolue de Dieu. Associer quelque chose à Dieu (le <em>shirk</em>) est considéré comme la faute la plus grave.</p><p>L'islam reconnaît de nombreux prophètes communs au judaïsme et au christianisme : Noé, Abraham, Moïse, David, Jésus… Jésus (ʿĪsā) y est un grand prophète, né miraculeusement de Marie (Maryam), mais il n'est pas considéré comme fils de Dieu.</p>",k:["Six articles de foi.","Le tawḥīd (unicité de Dieu) est central.","Jésus et Marie occupent une place importante dans le Coran."]},
+ {t:"Le Coran",c:"<p>Le Coran est, pour les musulmans, la parole même de Dieu, révélée en arabe. Il compte 114 sourates de longueur très variable, de 3 à 286 versets.</p><p>Il aborde la foi, la morale, les récits des prophètes, la vie après la mort et certaines règles de vie. Son style, rythmé et rimé, est considéré comme inimitable (<em>iʿjāz</em>).</p><p>Il a été transmis à la fois par la mémoire et par l'écrit. Le texte a été unifié sous le calife ʿUthmān vers 650. Il est récité lors de la prière, et beaucoup de musulmans l'apprennent par cœur dès l'enfance.</p>",k:["114 sourates, 6 236 versets.","Révélé en arabe ; les traductions n'en donnent que le sens.","Texte unifié vers 650 sous ʿUthmān."]},
+ {t:"Sunnites et chiites",c:"<p>À la mort du Prophète en 632, une question se pose : qui doit diriger la communauté ? La majorité choisit Abū Bakr, un proche compagnon. D'autres estiment que ʿAlī, cousin et gendre du Prophète, aurait dû lui succéder.</p><p>Cette divergence, aggravée par les guerres civiles et la mort d'al-Ḥusayn à Karbalāʾ en 680, donne naissance à deux grandes branches : les <strong>sunnites</strong> (environ 85 à 90 %) et les <strong>chiites</strong> (environ 10 à 15 %).</p><p>Les deux partagent l'essentiel : le Coran, les cinq piliers, la croyance en un Dieu unique et en Muhammad. Ils diffèrent surtout sur l'autorité religieuse, certains rituels et le recueil de hadiths de référence.</p>",k:["Origine : la succession du Prophète.","Sunnites ≈ 85-90 %, chiites ≈ 10-15 %.","Ils partagent le Coran et les piliers."]},
+ {t:"L'âge d'or des sciences",c:"<p>Du VIII<sup>e</sup> au XIII<sup>e</sup> siècle surtout, les grandes villes du monde musulman (Bagdad, Damas, Le Caire, Cordoue) deviennent des centres de savoir. Des textes grecs, perses et indiens sont traduits en arabe, commentés et enrichis.</p><ul><li><strong>Al-Khwārizmī</strong> fonde l'algèbre (<em>al-jabr</em>) ; son nom a donné « algorithme ».</li><li><strong>Ibn Sīnā</strong> (Avicenne) écrit le <em>Canon de la médecine</em>, enseigné en Europe pendant des siècles.</li><li><strong>Ibn al-Haytham</strong> révolutionne l'optique par l'expérimentation.</li><li><strong>Ibn Rushd</strong> (Averroès) commente Aristote.</li><li><strong>Ibn Khaldūn</strong> pose les bases de la sociologie et de la philosophie de l'histoire.</li></ul><p>Ce savoir passe en partie en Europe par l'Espagne et la Sicile.</p>",k:["Traductions et créations, surtout VIIIe-XIIIe siècles.","Algèbre, médecine, optique, astronomie, philosophie.","Transmission vers l'Europe via al-Andalus et la Sicile."]},
+ {t:"L'islam aujourd'hui",c:"<p>Les musulmans sont environ 2 milliards. Contrairement à une idée répandue, la majorité n'est pas arabe : les pays les plus peuplés de musulmans sont l'Indonésie, le Pakistan, l'Inde et le Bangladesh.</p><p>L'islam est aussi très présent en Afrique, du Maghreb au Sahel et à l'Afrique de l'Est. En Europe, la France compte l'une des plus grandes populations musulmanes.</p><p>Cette diversité se reflète dans les langues, les cultures, les écoles juridiques et les manières de vivre la religion. Il n'existe pas d'autorité unique qui parle au nom de tous les musulmans.</p>",k:["≈ 2 milliards, en majorité en Asie.","Grande diversité culturelle et doctrinale.","Pas d'autorité centrale unique."]}
+];
+
+var QUIZ=[
+ {th:"Bases",q:"Que signifie le mot « islam » ?",o:["Conquête","Soumission / remise de soi à Dieu","Prière","Livre"],a:1,e:"Le mot vient de la racine s-l-m, qui exprime la remise de soi, la paix et l'intégrité."},
+ {th:"Bases",q:"Combien y a-t-il de piliers de l'islam ?",o:["3","4","5","6"],a:2,e:"Profession de foi, prière, aumône, jeûne du ramadan et pèlerinage. Il y a par ailleurs six articles de foi."},
+ {th:"Bases",q:"Combien de prières quotidiennes sont obligatoires ?",o:["3","5","7","1"],a:1,e:"Fajr, Ẓuhr, ʿAṣr, Maghrib et ʿIshāʾ."},
+ {th:"Bases",q:"Vers quel lieu les musulmans se tournent-ils pour prier ?",o:["Jérusalem","Médine","La Kaaba, à La Mecque","Le mont ʿArafa"],a:2,e:"C'est la qibla. Au tout début, la direction était Jérusalem ; elle fut changée vers La Mecque à Médine (Coran 2:144)."},
+ {th:"Bases",q:"Comment s'appelle l'aumône obligatoire ?",o:["Ṣadaqa","Zakāt","Waqf","Jizya"],a:1,e:"La zakāt est obligatoire ; la ṣadaqa désigne l'aumône volontaire."},
+ {th:"Bases",q:"Quel ange transmet la révélation selon l'islam ?",o:["Michel (Mīkāʾīl)","Gabriel (Jibrīl)","Isrāfīl","Raphaël"],a:1,e:"Gabriel, appelé Jibrīl en arabe."},
+ {th:"Bases",q:"Quel prophète n'est PAS mentionné dans le Coran ?",o:["Moïse","Jésus","Abraham","Bouddha"],a:3,e:"Moïse est même le prophète le plus souvent nommé dans le Coran. Bouddha n'y figure pas."},
+ {th:"Histoire",q:"En quelle année a lieu l'Hégire ?",o:["570","610","622","632"],a:2,e:"L'émigration de La Mecque à Médine en 622 marque l'an 1 du calendrier musulman."},
+ {th:"Histoire",q:"Où Muhammad reçoit-il la première révélation selon la tradition ?",o:["Dans la grotte de Ḥirāʾ","À Médine","À Jérusalem","Dans le désert du Sinaï"],a:0,e:"La grotte de Ḥirāʾ, sur une montagne proche de La Mecque, vers 610."},
+ {th:"Histoire",q:"Qui est le premier calife ?",o:["ʿAlī","ʿUmar","Abū Bakr","Muʿāwiya"],a:2,e:"Abū Bakr (632-634), puis ʿUmar, ʿUthmān et ʿAlī."},
+ {th:"Histoire",q:"Quelle ville est la capitale du califat abbasside ?",o:["Damas","Bagdad","Le Caire","Cordoue"],a:1,e:"Bagdad, fondée en 762. Damas était la capitale des Omeyyades."},
+ {th:"Histoire",q:"Quel savant a donné son nom au mot « algorithme » ?",o:["Ibn Sīnā","Al-Khwārizmī","Ibn Khaldūn","Al-Bīrūnī"],a:1,e:"Al-Khwārizmī, mathématicien du IXe siècle à Bagdad, auteur d'un traité sur al-jabr (l'algèbre)."},
+ {th:"Histoire",q:"En quelle année les Ottomans prennent-ils Constantinople ?",o:["1258","1453","1492","1924"],a:1,e:"Mehmed II prend la ville en 1453, qui devient Istanbul."},
+ {th:"Histoire",q:"Où se trouve Karbalāʾ, lieu de la mort d'al-Ḥusayn en 680 ?",o:["En Irak","En Iran","En Syrie","En Arabie"],a:0,e:"Karbalāʾ est en Irak. C'est l'un des lieux saints les plus importants du chiisme."},
+ {th:"Coran",q:"Combien de sourates compte le Coran ?",o:["99","114","120","286"],a:1,e:"114 sourates. 286 est le nombre de versets de la plus longue, al-Baqara."},
+ {th:"Coran",q:"Quelle est la plus longue sourate ?",o:["Al-Fātiḥa","Yā-Sīn","Al-Baqara","Al-Kahf"],a:2,e:"Al-Baqara (« La Vache »), sourate 2, avec 286 versets."},
+ {th:"Coran",q:"Quelle sourate ouvre le Coran ?",o:["Al-Ikhlāṣ","Al-Fātiḥa","An-Nās","Al-ʿAlaq"],a:1,e:"Al-Fātiḥa (« L'Ouverture »), récitée à chaque unité de prière."},
+ {th:"Coran",q:"Quelle est l'une des plus courtes sourates (3 versets) ?",o:["Al-Kawthar","Maryam","Yūsuf","Al-Mulk"],a:0,e:"Al-Kawthar (108), comme al-ʿAṣr (103) et an-Naṣr (110), compte 3 versets."},
+ {th:"Coran",q:"Quelle femme a une sourate portant son nom ?",o:["Khadīja","Fāṭima","Maryam (Marie)","ʿĀʾisha"],a:2,e:"La sourate 19 s'appelle Maryam. Marie est la seule femme nommée dans le Coran."},
+ {th:"Coran",q:"Sous quel calife le texte du Coran est-il unifié ?",o:["Abū Bakr","ʿUmar","ʿUthmān","ʿAlī"],a:2,e:"ʿUthmān (644-656) fait établir et diffuser une version de référence."},
+ {th:"Coran",q:"Que veut dire « Qurʾān » ?",o:["La loi","La récitation","Le livre saint","La lumière"],a:1,e:"Le mot dérive de qaraʾa, « lire, réciter »."},
+ {th:"Pratique",q:"Pendant quel mois les musulmans jeûnent-ils ?",o:["Muḥarram","Shaʿbān","Ramaḍān","Dhū l-ḥijja"],a:2,e:"Ramadan, 9e mois du calendrier hégirien."},
+ {th:"Pratique",q:"Comment s'appelle la fête de fin du ramadan ?",o:["ʿĪd al-Aḍḥā","ʿĪd al-Fiṭr","Mawlid","Achoura"],a:1,e:"ʿĪd al-Fiṭr, « fête de la rupture ». ʿĪd al-Aḍḥā est la fête du sacrifice."},
+ {th:"Pratique",q:"Pourquoi les fêtes musulmanes changent-elles de date chaque année ?",o:["Elles sont fixées par chaque pays au hasard","Le calendrier hégirien est lunaire","Elles suivent le calendrier chinois","Elles dépendent des saisons"],a:1,e:"L'année lunaire compte environ 354 jours : les fêtes avancent d'environ 11 jours par an."},
+ {th:"Pratique",q:"Quel pays compte le plus de musulmans ?",o:["Arabie saoudite","Égypte","Indonésie","Turquie"],a:2,e:"L'Indonésie, avec plus de 230 millions de musulmans."}
+];
+
+var FICHES=[
+ {t:"Les fondements",l:["Islam = remise de soi à Dieu ; musulman = celui qui s'y remet.","Monothéisme strict (tawḥīd).","5 piliers : shahāda, ṣalāt, zakāt, ṣawm, ḥajj.","6 articles de foi : Dieu, anges, livres, prophètes, Jour dernier, décret.","Sources : Coran, Sunna (hadiths), consensus, analogie."]},
+ {t:"Le Prophète",l:["Né v. 570 à La Mecque, mort en 632 à Médine.","610 : première révélation (grotte de Ḥirāʾ).","622 : Hégire, an 1 du calendrier.","630 : retour à La Mecque.","Homme et messager, « sceau des prophètes »."]},
+ {t:"Le Coran",l:["114 sourates, 6 236 versets, 30 parties.","Classé surtout par longueur, pas par date.","86 sourates mecquoises, 28 médinoises (édition du Caire).","Unifié sous ʿUthmān vers 650.","Seul le texte arabe est le Coran ; les traductions en rendent le sens."]},
+ {t:"Grandes périodes",l:["632-661 : quatre premiers califes.","661-750 : Omeyyades (Damas).","750-1258 : Abbassides (Bagdad), âge d'or scientifique.","711-1492 : al-Andalus.","1299-1922 : Ottomans ; 1924 : fin du califat."]},
+ {t:"Courants",l:["Sunnites ≈ 85-90 % ; 4 écoles juridiques.","Chiites ≈ 10-15 % ; rôle des imams descendants de ʿAlī.","Ibadites : surtout Oman.","Soufisme : dimension mystique, transversale.","Pas de clergé central dans le sunnisme."]},
+ {t:"Calendrier et fêtes",l:["Calendrier lunaire de 354-355 jours, depuis 622.","Ramadan : 9e mois, jeûne.","ʿĪd al-Fiṭr : fin du ramadan.","ʿĪd al-Aḍḥā (Tabaski) : 10 dhū l-ḥijja.","Vendredi : grande prière collective."]}
+];
+var FLASH=[["Shahāda","Profession de foi"],["Ṣalāt","Prière rituelle"],["Zakāt","Aumône obligatoire"],["Ṣawm","Jeûne"],["Ḥajj","Pèlerinage à La Mecque"],["Hégire","Émigration à Médine, 622"],["Qibla","Direction de la prière"],["Tawḥīd","Unicité de Dieu"],["Sourate","Chapitre du Coran"],["Āya","Verset (et « signe »)"],["Hadith","Parole ou acte rapporté du Prophète"],["Oumma","Communauté des croyants"]];
+
+var FAITS=[
+ {t:"Une majorité non arabe",x:"Moins de 20 % des musulmans du monde sont arabes. Environ 6 sur 10 vivent dans la région Asie-Pacifique.",s:"Pew Research Center, The Future of the Global Muslim Population (2011)"},
+ {t:"La plus jeune des grandes religions par l'âge",x:"Les musulmans ont l'âge médian le plus bas parmi les grands groupes religieux : environ 24 ans en 2015.",s:"Pew Research Center, The Changing Global Religious Landscape (2017)"},
+ {t:"Des mots arabes en français",x:"Algèbre, algorithme, chiffre, zéro, alcool, sucre, café, coton, magasin, amiral, élixir viennent de l'arabe, souvent par l'intermédiaire de l'espagnol ou de l'italien.",s:"Dictionnaire historique de la langue française (Le Robert)"},
+ {t:"La plus ancienne université en activité",x:"L'université al-Qarawiyyīn de Fès, fondée en 859 par une femme, Fāṭima al-Fihriyya, est souvent citée comme le plus ancien établissement d'enseignement encore en activité.",s:"UNESCO ; Guinness World Records"},
+ {t:"Un manuscrit très ancien",x:"Deux feuillets du Coran conservés à l'université de Birmingham ont été datés par carbone 14 entre 568 et 645 environ.",s:"Université de Birmingham (2015)"},
+ {t:"Jésus dans le Coran",x:"Jésus (ʿĪsā) est cité par son nom 25 fois dans le Coran. Marie (Maryam) est la seule femme nommée, et une sourate porte son nom.",s:"Coran, sourates 3 et 19"},
+ {t:"Moïse, le plus cité",x:"Moïse (Mūsā) est le prophète le plus souvent nommé dans le Coran, plus de 130 fois.",s:"Concordances du Coran (corpus.quran.com)"},
+ {t:"Les chiffres « arabes »",x:"Nos chiffres viennent de l'Inde. Ils ont été transmis à l'Europe par les savants arabes, notamment grâce à al-Khwārizmī, puis à Fibonacci au XIIIe siècle.",s:"G. Ifrah, Histoire universelle des chiffres"},
+ {t:"Un pèlerinage immense",x:"Le Hajj réunit chaque année environ 1,8 à 2,5 millions de pèlerins venus du monde entier.",s:"Autorité générale des statistiques d'Arabie saoudite"},
+ {t:"Le ramadan voyage dans l'année",x:"Comme le calendrier est lunaire, le ramadan fait le tour complet des saisons en environ 33 ans.",s:"Calcul : 365,25 / (365,25 − 354,37) ≈ 33,6"},
+ {t:"L'optique expérimentale",x:"Ibn al-Haytham (v. 965-1040), au Caire, explique que la vision vient de la lumière qui entre dans l'œil, et défend l'expérience comme méthode. L'UNESCO l'a mis à l'honneur en 2015.",s:"UNESCO, Année internationale de la lumière (2015)"},
+ {t:"Une calligraphie reconnue",x:"La calligraphie arabe a été inscrite au patrimoine culturel immatériel de l'UNESCO en 2021. Dans les mosquées, elle remplace souvent les images de personnes.",s:"UNESCO (2021)"},
+ {t:"L'islam en Afrique de l'Ouest",x:"Les manuscrits de Tombouctou, des centaines de milliers de documents (droit, astronomie, médecine), témoignent d'une tradition savante du XIIIe au XIXe siècle.",s:"UNESCO, Tombouctou, patrimoine mondial"},
+ {t:"La mosquée de Djenné",x:"La grande mosquée de Djenné, au Mali, est le plus grand édifice en terre crue du monde.",s:"UNESCO, Villes anciennes de Djenné"},
+ {t:"Le Dôme du Rocher",x:"Achevé vers 691-692 à Jérusalem, c'est l'un des plus anciens monuments islamiques conservés.",s:"Encyclopaedia of Islam (Brill)"}
+];
+
+/* ---------- Rendu : Comprendre ---------- */
+$("#piliers").innerHTML=PILIERS.map(function(p,i){return '<div class="card"><div class="row" style="justify-content:space-between"><span class="num">'+(i+1)+'</span><span class="ar" style="font-size:1.4rem;line-height:1">'+p.ar+'</span></div><h3>'+esc(p.t)+'</h3><p class="small"><strong>'+esc(p.n)+'.</strong> '+esc(p.d)+'</p></div>'}).join("");
+$("#foi").innerHTML=FOI.map(function(p,i){return '<div class="card"><span class="num">'+(i+1)+'</span><h3>'+esc(p.n)+'</h3><p class="small">'+esc(p.d)+'</p></div>'}).join("");
+$("#glossaire").innerHTML=GLOSS.map(function(g){return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'}).join("");
+
+/* ---------- Histoire ---------- */
+var minY=570,maxY=2025;
+$("#periodBars").innerHTML=BARS.map(function(b){var l=(b[1]-minY)/(maxY-minY)*100,w=Math.max(.8,(b[2]-b[1])/(maxY-minY)*100);return '<div class="pbar"><span>'+esc(b[0])+' <span class="muted">('+b[1]+'–'+(b[2]===2025?'':b[2])+')</span></span><div class="track"><div class="fill'+(b[3]?' g':'')+'" style="left:'+l+'%;width:'+w+'%"></div></div></div>'}).join("");
+var tlFilter="";
+function renderTL(){
+  $("#tlFilters").innerHTML='<button class="chip" aria-pressed="'+(tlFilter==="")+'" data-f="">Tout</button>'+Object.keys(PERIODS).map(function(k){return '<button class="chip" aria-pressed="'+(tlFilter===k)+'" data-f="'+k+'">'+PERIODS[k]+'</button>'}).join("");
+  $("#timeline").innerHTML=EVENTS.filter(function(e){return !tlFilter||e.p===tlFilter}).map(function(e){return '<div class="tl-item p-'+e.p+'"><div class="card"><div class="row" style="justify-content:space-between"><span class="tl-date">'+esc(e.d)+'</span><span class="pill'+(e.p==="prophete"?" gold":"")+'">'+PERIODS[e.p]+'</span></div><h3 style="margin-top:6px">'+esc(e.t)+'</h3><p class="small" style="margin:0">'+esc(e.x)+'</p></div></div>'}).join("");
+}
+$("#tlFilters").addEventListener("click",function(ev){var b=ev.target.closest("[data-f]");if(!b)return;tlFilter=b.getAttribute("data-f");renderTL()});
+renderTL();
+
+/* ---------- Coran ---------- */
+$("#versets").innerHTML=VERSETS.map(function(v){return '<div class="card"><h3>'+esc(v.t)+'</h3><blockquote class="verse">'+esc(v.q)+'<span class="ref">'+esc(v.r)+' (traduction du sens)</span></blockquote></div>'}).join("");
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯʿʾ‘’'ʿʾ-]/g,"")}
+function renderS(){
+  var q=norm($("#sq").value.trim()),f=$("#sf").value;
+  var rows=SOURATES.filter(function(s){return (!f||s.per===f)&&(!q||norm(s.name+" "+s.fr).indexOf(q)>-1||String(s.n)===q)});
+  $("#sbody").innerHTML=rows.map(function(s){return '<tr><td class="n">'+s.n+'</td><td><strong>'+esc(s.name)+'</strong></td><td>'+esc(s.fr)+'</td><td>'+s.v+'</td><td><span class="pill'+(s.per==="Md"?" gold":"")+'">'+(s.per==="M"?"Mecquoise":"Médinoise")+'</span></td></tr>'}).join("")||'<tr><td colspan="5" class="muted">Aucune sourate ne correspond.</td></tr>';
+  $("#scount").textContent=rows.length+" sourate"+(rows.length>1?"s":"");
+}
+$("#sq").addEventListener("input",renderS);$("#sf").addEventListener("change",renderS);renderS();
+
+/* ---------- Leçons ---------- */
+var done=store.get("lecons",[]);if(!Array.isArray(done))done=[];
+var cur=0;
+function renderL(){
+  $("#lessonList").innerHTML=LECONS.map(function(l,i){return '<button type="button" data-i="'+i+'" aria-current="'+(i===cur)+'">'+(done.indexOf(i)>-1?'<span class="done">✓</span> ':'')+(i+1)+'. '+esc(l.t)+'</button>'}).join("");
+  var l=LECONS[cur];
+  $("#lessonView").innerHTML='<div class="kicker">Leçon '+(cur+1)+' sur '+LECONS.length+'</div><h2>'+esc(l.t)+'</h2>'+l.c+'<div class="retenir"><strong>À retenir</strong><ul>'+l.k.map(function(k){return '<li>'+esc(k)+'</li>'}).join("")+'</ul></div><div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" type="button" id="lPrev"'+(cur===0?' disabled':'')+'>← Précédente</button><button class="btn" type="button" id="lNext">'+(cur===LECONS.length-1?'Terminer et passer au quiz':'Leçon suivante →')+'</button></div>';
+  $("#lPrev").onclick=function(){cur--;renderL();scrollTop()};
+  $("#lNext").onclick=function(){if(done.indexOf(cur)<0){done.push(cur);store.set("lecons",done)}if(cur<LECONS.length-1){cur++;renderL();scrollTop()}else{location.hash="#quiz"}};
+}
+function scrollTop(){window.scrollTo({top:0,behavior:"smooth"})}
+$("#lessonList").addEventListener("click",function(ev){var b=ev.target.closest("[data-i]");if(!b)return;cur=+b.getAttribute("data-i");renderL()});
+renderL();
+
+/* ---------- Quiz ---------- */
+var QZ={theme:"",list:[],i:0,score:0,answered:false};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function quizStart(){
+  var themes=["Bases","Histoire","Coran","Pratique"];var best=store.get("best",null);
+  $("#quizBox").innerHTML='<p class="lead">Choisissez un thème. Chaque réponse est corrigée et expliquée.</p><div class="grid g2" style="margin-top:16px"><button class="card link" style="text-align:left;font:inherit;cursor:pointer" data-t=""><h3>Quiz complet</h3><p class="muted small" style="margin:0">10 questions tirées au hasard parmi '+QUIZ.length+'</p></button>'+themes.map(function(t){var n=QUIZ.filter(function(q){return q.th===t}).length;return '<button class="card link" style="text-align:left;font:inherit;cursor:pointer;color:inherit" data-t="'+t+'"><h3>'+t+'</h3><p class="muted small" style="margin:0">'+n+' questions</p></button>'}).join("")+'</div>'+(best!==null?'<p class="small muted" style="margin-top:14px">Meilleur score au quiz complet : '+best+' / 10</p>':'');
+  $$("#quizBox [data-t]").forEach(function(b){b.style.color="inherit";b.onclick=function(){QZ.theme=b.getAttribute("data-t");var pool=QZ.theme?QUIZ.filter(function(q){return q.th===QZ.theme}):QUIZ;QZ.list=shuffle(pool).slice(0,QZ.theme?pool.length:10);QZ.i=0;QZ.score=0;quizQ()}});
+}
+function quizQ(){
+  var q=QZ.list[QZ.i];QZ.answered=false;
+  var order=shuffle(q.o.map(function(_,k){return k}));
+  $("#quizBox").innerHTML='<div class="row" style="justify-content:space-between"><span class="pill">'+esc(q.th)+'</span><span class="small muted">Question '+(QZ.i+1)+' / '+QZ.list.length+' · Score '+QZ.score+'</span></div><div class="progress"><div style="width:'+(QZ.i/QZ.list.length*100)+'%"></div></div><h2>'+esc(q.q)+'</h2><div class="options">'+order.map(function(k){return '<button class="opt" type="button" data-k="'+k+'">'+esc(q.o[k])+'</button>'}).join("")+'</div><div id="qfb"></div>';
+  $$("#quizBox .opt").forEach(function(b){b.onclick=function(){if(QZ.answered)return;QZ.answered=true;var k=+b.getAttribute("data-k");var ok=k===q.a;if(ok)QZ.score++;$$("#quizBox .opt").forEach(function(x){x.disabled=true;var kk=+x.getAttribute("data-k");if(kk===q.a)x.classList.add("ok");else if(kk===k)x.classList.add("ko")});
+    $("#qfb").innerHTML='<div class="explain"><strong>'+(ok?"Bonne réponse !":"Pas tout à fait.")+'</strong> '+esc(q.e)+'</div><button class="btn" type="button" id="qNext">'+(QZ.i<QZ.list.length-1?"Question suivante →":"Voir mon score")+'</button>';
+    $("#qNext").onclick=function(){QZ.i++;if(QZ.i<QZ.list.length)quizQ();else quizEnd()};$("#qNext").focus();
+  }});
+}
+function quizEnd(){
+  var n=QZ.list.length,s=QZ.score,pct=s/n;
+  if(!QZ.theme){var best=store.get("best",null);if(best===null||s>best)store.set("best",s)}
+  var msg=pct===1?"Parfait !":pct>=.7?"Très bien !":pct>=.4?"Pas mal, continuez !":"Les leçons vous aideront à progresser.";
+  $("#quizBox").innerHTML='<div class="card" style="text-align:center;padding:30px"><div class="score">'+s+' / '+n+'</div><h2 style="margin-top:10px">'+msg+'</h2><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" type="button" id="qAgain">Rejouer</button><a class="btn ghost" href="#lecons">Revoir les leçons</a></div></div>';
+  $("#qAgain").onclick=quizStart;
+}
+quizStart();
+
+/* ---------- Résumés ---------- */
+$("#fiches").innerHTML=FICHES.map(function(f){return '<div class="card"><div class="kicker">Fiche</div><h3>'+esc(f.t)+'</h3><ul style="margin:0;padding-left:1.2em">'+f.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("");
+$("#flashcards").innerHTML=FLASH.map(function(f){return '<div class="flash" tabindex="0" role="button" aria-label="Carte : '+esc(f[0])+'"><div class="in"><div class="face"><strong>'+esc(f[0])+'</strong><span class="small muted">Toucher pour voir</span></div><div class="face back"><strong>'+esc(f[1])+'</strong></div></div></div>'}).join("");
+$("#flashcards").addEventListener("click",function(ev){var c=ev.target.closest(".flash");if(c)c.classList.toggle("flip")});
+$("#flashcards").addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){var c=ev.target.closest(".flash");if(c){ev.preventDefault();c.classList.toggle("flip")}}});
+
+/* ---------- Visuels (graphiques) ---------- */
+(function(){
+  var m=SOURATES.filter(function(s){return s.per==="M"}),md=SOURATES.filter(function(s){return s.per==="Md"});
+  var vm=m.reduce(function(a,s){return a+s.v},0),vmd=md.reduce(function(a,s){return a+s.v},0);
+  function bar(y,label,val,max,color,suffix){var w=val/max*240;return '<text x="0" y="'+(y+14)+'" font-size="12" fill="var(--ink)">'+label+'</text><rect x="110" y="'+y+'" width="'+w+'" height="20" rx="4" fill="'+color+'"/><text x="'+(116+w)+'" y="'+(y+14)+'" font-size="12" font-weight="700" fill="var(--ink)">'+val.toLocaleString("fr-FR")+suffix+'</text>'}
+  $("#chartSourates").innerHTML='<svg viewBox="0 0 400 190" role="img" aria-label="'+m.length+' sourates mecquoises pour '+vm+' versets ; '+md.length+' sourates médinoises pour '+vmd+' versets"><text x="0" y="14" font-size="11" font-weight="700" fill="var(--muted)">SOURATES</text>'+bar(24,"Mecquoises",m.length,114,"var(--accent)","")+bar(50,"Médinoises",md.length,114,"var(--gold)","")+'<text x="0" y="108" font-size="11" font-weight="700" fill="var(--muted)">VERSETS</text>'+bar(118,"Mecquoises",vm,6236,"var(--accent)","")+bar(144,"Médinoises",vmd,6236,"var(--gold)","")+'</svg>';
+  var D=[["Califes rāshidūn","Médine, Kūfa",632,661],["Omeyyades","Damas",661,750],["Abbassides","Bagdad",750,1258],["Omeyyades d'al-Andalus","Cordoue",756,1031],["Fatimides","Le Caire",909,1171],["Mamelouks","Le Caire",1250,1517],["Empire du Mali","Niani",1235,1600],["Ottomans","Istanbul",1299,1922],["Safavides","Ispahan",1501,1736],["Moghols","Delhi, Agra",1526,1857]];
+  var x0=150,W=600,a=600,b=1950,h=24;function X(y){return x0+(y-a)/(b-a)*(W-x0-10)}
+  var s='<svg viewBox="0 0 '+W+' '+(D.length*h+40)+'" role="img" aria-label="Frise des dynasties de 632 à 1922">';
+  for(var c=600;c<=1900;c+=100){s+='<line x1="'+X(c)+'" y1="0" x2="'+X(c)+'" y2="'+(D.length*h+8)+'" stroke="var(--line)"/><text x="'+X(c)+'" y="'+(D.length*h+24)+'" font-size="10" text-anchor="middle" fill="var(--muted)">'+c+'</text>'}
+  D.forEach(function(d,i){var y=i*h+4;s+='<text x="0" y="'+(y+11)+'" font-size="11" font-weight="600" fill="var(--ink)">'+d[0]+'</text><text x="0" y="'+(y+21)+'" font-size="9" fill="var(--muted)">'+d[1]+'</text><rect x="'+X(d[2])+'" y="'+(y+2)+'" width="'+(X(d[3])-X(d[2]))+'" height="14" rx="4" fill="'+(i%2?"var(--gold)":"var(--accent)")+'"><title>'+d[0]+' : '+d[2]+'–'+d[3]+'</title></rect>'});
+  $("#chartDynasties").innerHTML=s+'</svg>';
+})();
+
+/* ---------- Faits ---------- */
+$("#facts").innerHTML=FAITS.map(function(f){return '<div class="card"><h3>'+esc(f.t)+'</h3><p class="small">'+esc(f.x)+'</p><div class="src">Source : '+esc(f.s)+'</div></div>'}).join("");
+$("#randomFact").addEventListener("click",function(){var f=FAITS[Math.floor(Math.random()*FAITS.length)];var el=$("#factFocus");el.hidden=false;el.innerHTML='<div class="kicker">Le saviez-vous ?</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.x)+'</p><div class="small muted">Source : '+esc(f.s)+'</div>'});
+
+/* ---------- Navigation par ancres ---------- */
+var PAGES=$$("section.page").map(function(s){return s.getAttribute("data-page")});
+function route(){
+  var h=(location.hash||"#accueil").slice(1);if(PAGES.indexOf(h)<0)h="accueil";
+  $$("section.page").forEach(function(s){s.hidden=s.getAttribute("data-page")!==h});
+  $$("#tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")});
+  document.title=(h==="accueil"?"":$("#tabs a[href='#"+h+"']").textContent+" · ")+"Découvrir l'islam";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
