@@ -149,6 +149,46 @@ dl.gloss dd{margin:0}
 @media (max-width:520px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:8px}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
 @media print{header.top,footer,.noprint{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none}}
+/* v1.1 */
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:4px 0 10px;margin:14px 0 8px}
+.seg button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg button:focus-visible,.btn:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rpanel{margin-top:8px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:760px){.scale{grid-template-columns:1fr}}
+.lvl{border-radius:12px;padding:12px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:2px;border-top:6px solid}
+.lvl span{font-weight:600}.lvl small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.lvl.l1{border-top-color:var(--ok)}.lvl.l2{border-top-color:color-mix(in srgb,var(--ok) 50%,var(--surface))}.lvl.l3{border-top-color:var(--line)}.lvl.l4{border-top-color:var(--gold)}.lvl.l5{border-top-color:var(--ko)}
+.steps{list-style:none;counter-reset:st;padding:0;margin:10px 0;display:grid;gap:8px}
+.steps li{counter-increment:st;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.steps li::before{content:counter(st);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.o{background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ok)}
+.tag.s{background:var(--gold-soft);color:var(--gold)}
+.tag.m{background:var(--surface2);color:var(--muted)}
+table.cmp td.o{color:var(--ok);font-weight:600}table.cmp td.s{color:var(--gold)}table.cmp td.m,table.cmp td.n{color:var(--muted)}
+table.cmp{min-width:620px}
+table.mini{font-size:.85rem}table.mini th,table.mini td{padding:6px 8px}
+.mnemo{margin-top:16px;border:1.5px dashed var(--gold);background:var(--gold-soft);border-radius:14px;padding:12px 16px}
+.mnemo p{margin:.3em 0}.mnemo .big{font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+.mnemo b{color:var(--accent)}
+ul.cols{columns:2 280px;column-gap:28px}
+#salatFard .card{display:flex;gap:10px;align-items:center;padding:10px 12px}#salatFard .num{margin:0;flex:none}
+.verses{display:grid;gap:10px;margin-top:12px}
+.vrow{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vnum{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:6px}
+.vrow .ar{margin:0;text-align:right}
+.translit{font-style:italic;color:var(--accent);margin:2px 0 4px;font-size:.95rem}
+.explain.gold{border-left-color:var(--gold)}
+.blank{display:inline-block;min-width:2.2em;border:0;border-bottom:2px dashed var(--gold);background:transparent;color:var(--gold);font:inherit;cursor:pointer;padding:0 4px}
+.found{color:var(--accent)}
+.hiddenbox{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+.hiddenbox:not(.open){display:none}
+.trainer input[type=range]{vertical-align:middle;accent-color:var(--accent)}
+.prophet details{margin:8px 0 0;padding:8px 12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -165,8 +205,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
     <nav class="tabs" id="tabs" aria-label="Sections">
       <a href="#accueil">Accueil</a>
       <a href="#comprendre">Comprendre</a>
-      <a href="#histoire">Histoire</a>
+      <a href="#rites">Rites</a>
       <a href="#coran">Coran</a>
+      <a href="#memoriser">Mémoriser</a>
+      <a href="#prophetes">Prophètes</a>
+      <a href="#histoire">Histoire</a>
       <a href="#lecons">Leçons</a>
       <a href="#quiz">Quiz</a>
       <a href="#resumes">Résumés</a>
@@ -215,10 +258,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 
   <div class="grid g3">
     <a class="card link" href="#comprendre"><div class="kicker">Bases</div><h3>Comprendre</h3><p class="muted small">Les 6 piliers de la foi, les 5 piliers de la pratique, les grands courants.</p></a>
-    <a class="card link" href="#histoire"><div class="kicker">Frise</div><h3>Histoire</h3><p class="muted small">De la révélation à La Mecque aux grands empires et au monde contemporain.</p></a>
-    <a class="card link" href="#coran"><div class="kicker">Texte sacré</div><h3>Coran</h3><p class="muted small">Structure, compilation, versets clés et la liste des 114 sourates.</p></a>
+    <a class="card link" href="#rites"><div class="kicker">Pratique</div><h3>Rites</h3><p class="muted small">Ablutions et prière pas à pas, obligations et sunan selon les écoles.</p></a>
+    <a class="card link" href="#memoriser"><div class="kicker">Par cœur</div><h3>Mémoriser</h3><p class="muted small">Techniques de mémorisation et entraînement sur les courtes sourates.</p></a>
+    <a class="card link" href="#prophetes"><div class="kicker">Récits</div><h3>Prophètes</h3><p class="muted small">Adam, Ibrāhīm, Yūsuf, Mūsā, Sulaymān, Yūnus, ʿĪsā… et leurs anecdotes.</p></a>
+    <a class="card link" href="#histoire"><div class="kicker">Frise</div><h3>Histoire</h3><p class="muted small">De la révélation aux grands empires, et l'islam en Afrique de l'Ouest et au Sénégal.</p></a>
+    <a class="card link" href="#coran"><div class="kicker">Texte sacré</div><h3>Coran</h3><p class="muted small">Structure, sourates expliquées avec contexte de révélation, liste des 114 sourates.</p></a>
     <a class="card link" href="#lecons"><div class="kicker">Parcours</div><h3>Leçons</h3><p class="muted small">8 leçons courtes, avec l'essentiel à retenir.</p></a>
-    <a class="card link" href="#quiz"><div class="kicker">Tester</div><h3>Quiz</h3><p class="muted small">Questions corrigées et expliquées, par thème.</p></a>
+    <a class="card link" href="#quiz"><div class="kicker">Tester</div><h3>Quiz</h3><p class="muted small">Près de 50 questions corrigées et expliquées, par thème.</p></a>
     <a class="card link" href="#resumes"><div class="kicker">Réviser</div><h3>Résumés et cartes</h3><p class="muted small">Fiches synthèse imprimables et cartes mémoire.</p></a>
     <a class="card link" href="#visuels"><div class="kicker">Infographies</div><h3>Visuels</h3><p class="muted small">Piliers, prières, étapes du pèlerinage, répartition des sourates.</p></a>
     <a class="card link" href="#faits"><div class="kicker">Le saviez-vous ?</div><h3>Faits</h3><p class="muted small">Chiffres, sciences, langue, calendrier : des faits vérifiables.</p></a>
@@ -285,6 +331,255 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   <div class="card"><dl class="gloss" id="glossaire"></dl></div>
 </section>
 
+<!-- ================= RITES ================= -->
+<section class="page" id="p-rites" data-page="rites" hidden>
+  <div class="kicker">Pratique</div>
+  <h1>Les rites : ablutions et prière</h1>
+  <p class="lead">Comment faire les ablutions et la prière, étape par étape. Pour chaque geste, on indique s'il est obligatoire ou recommandé, et les avis des quatre écoles sunnites quand ils divergent. La présentation suit d'abord l'école <strong>malikite</strong>, majoritaire en Afrique du Nord et de l'Ouest.</p>
+
+  <div class="seg noprint" role="tablist" aria-label="Rubriques des rites" id="ritesSeg">
+    <button type="button" role="tab" data-r="statuts" aria-selected="true">Les 5 statuts</button>
+    <button type="button" role="tab" data-r="wudu" aria-selected="false">Petite ablution</button>
+    <button type="button" role="tab" data-r="ghusl" aria-selected="false">Grande ablution</button>
+    <button type="button" role="tab" data-r="tayammum" aria-selected="false">Ablution sèche</button>
+    <button type="button" role="tab" data-r="salat" aria-selected="false">La prière</button>
+    <button type="button" role="tab" data-r="sahw" aria-selected="false">Oublis dans la prière</button>
+  </div>
+
+  <!-- Statuts -->
+  <div class="rpanel" data-rp="statuts">
+    <h2>Obligatoire, recommandé, interdit : les 5 statuts</h2>
+    <p>Les juristes classent chaque acte selon cinq statuts (<em>al-aḥkām al-khamsa</em>). Les connaître permet de savoir ce qu'on <strong>ne peut pas omettre</strong> et ce qui est un plus.</p>
+    <div class="scale">
+      <div class="lvl l1"><strong>Farḍ / Wājib</strong><span>Obligatoire</span><small>Récompensé si on le fait, faute si on l'omet. Un pilier oublié rend l'acte invalide.</small></div>
+      <div class="lvl l2"><strong>Sunna / Mandūb / Mustaḥabb</strong><span>Recommandé</span><small>Récompensé si on le fait, pas de faute si on l'omet.</small></div>
+      <div class="lvl l3"><strong>Mubāḥ</strong><span>Permis</span><small>Neutre : ni récompense ni faute.</small></div>
+      <div class="lvl l4"><strong>Makrūh</strong><span>Déconseillé</span><small>Mieux vaut l'éviter, mais pas de faute si on le fait.</small></div>
+      <div class="lvl l5"><strong>Ḥarām</strong><span>Interdit</span><small>Faute si on le fait, récompense si on s'en abstient pour Dieu.</small></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Farḍ et wājib : une nuance hanafite</h3><p class="small">Pour les malikites, chaféites et hanbalites, <em>farḍ</em> et <em>wājib</em> veulent presque dire la même chose. L'école <strong>hanafite</strong> les distingue : le <em>farḍ</em> repose sur une preuve certaine, le <em>wājib</em> sur une preuve un peu moins certaine. Dans la prière hanafite, oublier un <em>wājib</em> (par exemple la Fātiḥa ou la première position assise) se répare par la prosternation de l'oubli ; l'omettre volontairement oblige à recommencer.</p></div>
+      <div class="card"><h3>Sunna confirmée et simple mérite</h3><p class="small">Les malikites distinguent les <strong>sunan</strong> (recommandations fortes, dont l'oubli se répare parfois par une prosternation) et les <strong>faḍāʾil</strong> ou <em>mandūbāt</em> (simples mérites). Les autres écoles parlent de <em>sunna muʾakkada</em> (confirmée) et de <em>mustaḥabb</em>.</p></div>
+    </div>
+    <div class="mnemo"><div class="kicker">Moyen mnémotechnique</div><p><strong>« O-R-P-D-I »</strong>, du plus fort au plus faible puis vers l'interdit : <strong>O</strong>bligatoire, <strong>R</strong>ecommandé, <strong>P</strong>ermis, <strong>D</strong>éconseillé, <strong>I</strong>nterdit. Pensez à un feu tricolore : vert foncé (obligé d'avancer), vert clair, blanc, orange, rouge.</p></div>
+  </div>
+
+  <!-- Wudu -->
+  <div class="rpanel" data-rp="wudu" hidden>
+    <h2>La petite ablution (<em>wuḍūʾ</em>)</h2>
+    <blockquote class="verse">« Ô vous qui croyez ! Lorsque vous vous levez pour la prière, lavez vos visages et vos mains jusqu'aux coudes, passez les mains mouillées sur vos têtes, et lavez-vous les pieds jusqu'aux chevilles. »<span class="ref">Coran 5:6 (traduction du sens). C'est la base des obligations de l'ablution.</span></blockquote>
+    <p style="margin-top:14px">Elle est nécessaire avant la prière, la circumambulation de la Kaaba (<em>ṭawāf</em>) et, selon la majorité, pour toucher le Coran. On la fait avec une eau pure, en évitant le gaspillage.</p>
+
+    <h3 class="section-head">Étape par étape</h3>
+    <p class="small muted">Étiquettes selon l'école malikite. <span class="tag o">Obligatoire</span> <span class="tag s">Sunna</span> <span class="tag m">Mérite</span></p>
+    <ol class="steps" id="wuduSteps"></ol>
+
+    <div class="mnemo"><div class="kicker">Moyen mnémotechnique · les 7 obligations malikites</div>
+      <p class="big">« <b>I</b>ci <b>V</b>ous <b>B</b>aignez <b>T</b>ête et <b>P</b>ieds, <b>F</b>rottez <b>C</b>onstamment »</p>
+      <p class="small"><b>I</b>ntention · <b>V</b>isage · <b>B</b>ras jusqu'aux coudes · <b>T</b>ête (essuyer toute la tête) · <b>P</b>ieds jusqu'aux chevilles · <b>F</b>rotter (<em>dalk</em>) · <b>C</b>ontinuité, sans longue pause (<em>muwālāt</em>).</p>
+      <p class="small">Les 4 premières obligations du corps (visage, bras, tête, pieds) sont celles du verset 5:6 : elles sont communes à toutes les écoles. Les sunan malikites se retiennent avec <b>« Mains, Bouche, Nez, Oreilles, Ordre »</b> : laver les mains au début, rincer la bouche, aspirer puis rejeter l'eau du nez, essuyer les oreilles avec une eau nouvelle, respecter l'ordre, et revenir de l'arrière vers l'avant en essuyant la tête.</p>
+    </div>
+
+    <h3 class="section-head">Les obligations selon les 4 écoles</h3>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><th>Élément</th><th>Malikite</th><th>Hanafite</th><th>Chaféite</th><th>Hanbalite</th></tr></thead>
+      <tbody>
+        <tr><td>Laver le visage</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td></tr>
+        <tr><td>Bras jusqu'aux coudes</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td></tr>
+        <tr><td>Essuyer la tête</td><td class="o">Toute la tête</td><td class="o">Un quart</td><td class="o">Une partie, même petite</td><td class="o">Toute la tête, oreilles comprises</td></tr>
+        <tr><td>Pieds jusqu'aux chevilles</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td></tr>
+        <tr><td>Intention (<em>niyya</em>)</td><td class="o">Obligatoire</td><td class="s">Sunna</td><td class="o">Obligatoire</td><td class="o">Obligatoire (condition)</td></tr>
+        <tr><td>Frotter (<em>dalk</em>)</td><td class="o">Obligatoire</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="s">Sunna</td></tr>
+        <tr><td>Continuité (<em>muwālāt</em>)</td><td class="o">Obligatoire</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="o">Obligatoire</td></tr>
+        <tr><td>Respect de l'ordre (<em>tartīb</em>)</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="o">Obligatoire</td><td class="o">Obligatoire</td></tr>
+        <tr><td>Rincer bouche et nez</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="o">Obligatoire (fait partie du visage)</td></tr>
+        <tr><td>Dire « Bismillāh »</td><td class="m">Mérite</td><td class="s">Sunna</td><td class="s">Sunna</td><td class="o">Obligatoire si on s'en souvient</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:6px">Total des obligations : 7 chez les malikites, 4 chez les hanafites, 6 chez les chaféites. Les listes hanbalites comptent 6 obligations, l'intention étant traitée comme une condition.</p>
+
+    <h3 class="section-head">Ce qui annule la petite ablution</h3>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><th>Cause</th><th>Malikite</th><th>Hanafite</th><th>Chaféite</th><th>Hanbalite</th></tr></thead>
+      <tbody>
+        <tr><td>Urine, selles, gaz</td><td class="o">Annule</td><td class="o">Annule</td><td class="o">Annule</td><td class="o">Annule</td></tr>
+        <tr><td>Sommeil profond</td><td class="o">Annule</td><td class="o">Annule (allongé, appuyé)</td><td class="o">Annule (sauf assis bien calé)</td><td class="o">Annule</td></tr>
+        <tr><td>Perte de conscience, ivresse</td><td class="o">Annule</td><td class="o">Annule</td><td class="o">Annule</td><td class="o">Annule</td></tr>
+        <tr><td>Toucher son sexe de la main, sans tissu</td><td class="o">Annule (paume, doigts)</td><td class="n">N'annule pas</td><td class="o">Annule</td><td class="o">Annule</td></tr>
+        <tr><td>Toucher une personne de l'autre sexe</td><td class="o">Si plaisir recherché ou ressenti</td><td class="n">N'annule pas</td><td class="o">Annule (peau contre peau)</td><td class="o">Si désir</td></tr>
+        <tr><td>Saignement abondant, vomissement</td><td class="n">N'annule pas</td><td class="o">Annule</td><td class="n">N'annule pas</td><td class="o">Si abondant</td></tr>
+        <tr><td>Manger de la viande de chameau</td><td class="n">N'annule pas</td><td class="n">N'annule pas</td><td class="n">N'annule pas</td><td class="o">Annule</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mnemo"><div class="kicker">À retenir</div><p>Tout le monde est d'accord sur <strong>« ce qui sort, ce qui endort, ce qui fait perdre la tête »</strong> : les besoins naturels, le sommeil profond et la perte de conscience. Le reste dépend de l'école.</p></div>
+  </div>
+
+  <!-- Ghusl -->
+  <div class="rpanel" data-rp="ghusl" hidden>
+    <h2>La grande ablution (<em>ghusl</em>)</h2>
+    <p>C'est le lavage de <strong>tout le corps</strong>. Elle remplace la petite ablution et permet de prier.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Quand est-elle obligatoire ?</h3><ul class="small">
+        <li>Après un rapport sexuel ou une éjaculation (état de <em>janāba</em>).</li>
+        <li>À la fin des règles (<em>ḥayḍ</em>).</li>
+        <li>À la fin des saignements après l'accouchement (<em>nifās</em>).</li>
+        <li>Pour un nouveau converti : obligatoire chez les malikites et hanbalites, recommandée chez les hanafites et chaféites (sauf s'il était en état de <em>janāba</em>).</li>
+        <li>Le défunt doit être lavé par la communauté.</li></ul></div>
+      <div class="card"><h3>Quand est-elle recommandée ?</h3><ul class="small">
+        <li>Avant la prière du vendredi (sunna confirmée).</li>
+        <li>Avant les prières des deux fêtes (ʿĪd).</li>
+        <li>Avant d'entrer en état de sacralisation pour le pèlerinage (<em>iḥrām</em>).</li>
+        <li>Après avoir lavé un défunt, selon plusieurs écoles.</li></ul></div>
+    </div>
+    <h3 class="section-head">Étape par étape</h3>
+    <p class="small muted">D'après la description de ʿĀʾisha et de Maymūna (al-Bukhārī n° 248 et 249 ; Muslim n° 316 et 317). Étiquettes selon l'école malikite.</p>
+    <ol class="steps" id="ghuslSteps"></ol>
+    <div class="mnemo"><div class="kicker">Moyen mnémotechnique · les 5 obligations malikites</div>
+      <p class="big">« <b>I</b>l <b>C</b>oule <b>C</b>omplètement, <b>F</b>rotte et <b>C</b>ontinue »</p>
+      <p class="small"><b>I</b>ntention · <b>C</b>orps entier (<em>taʿmīm</em>) · <b>C</b>heveux, faire pénétrer l'eau (<em>takhlīl</em>) · <b>F</b>rotter (<em>dalk</em>) · <b>C</b>ontinuité (<em>muwālāt</em>).</p>
+      <p class="small">Les autres écoles : <strong>hanafite</strong> = rincer la bouche, le nez et laver tout le corps ; <strong>chaféite</strong> = intention et tout le corps ; <strong>hanbalite</strong> = intention et tout le corps, bouche et nez compris.</p>
+    </div>
+  </div>
+
+  <!-- Tayammum -->
+  <div class="rpanel" data-rp="tayammum" hidden>
+    <h2>L'ablution sèche (<em>tayammum</em>)</h2>
+    <blockquote class="verse">« … et si vous ne trouvez pas d'eau, recourez à une terre pure, passez-en sur vos visages et vos mains. »<span class="ref">Coran 4:43 et 5:6 (traduction du sens).</span></blockquote>
+    <p style="margin-top:14px">Elle remplace la petite <em>et</em> la grande ablution quand il n'y a <strong>pas d'eau</strong>, ou quand l'eau serait <strong>nuisible</strong> (maladie, blessure, froid dangereux), ou qu'il n'y en a que pour boire.</p>
+    <ol class="steps" id="tayammumSteps"></ol>
+    <div class="tablewrap" style="margin-top:14px"><table class="cmp">
+      <thead><tr><th></th><th>Malikite</th><th>Hanafite</th><th>Chaféite</th><th>Hanbalite</th></tr></thead>
+      <tbody>
+        <tr><td>Frappes sur la terre</td><td>1 obligatoire, 2<sup>e</sup> sunna</td><td>2</td><td>2</td><td>1</td></tr>
+        <tr><td>Mains essuyées jusqu'à</td><td>Poignets (obligatoire), coudes (sunna)</td><td>Coudes</td><td>Coudes</td><td>Poignets</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:6px">Elle est annulée par tout ce qui annule l'ablution, et dès que l'on trouve de l'eau avant de prier. Chez les malikites et les chaféites, on refait un <em>tayammum</em> pour chaque prière obligatoire.</p>
+  </div>
+
+  <!-- Salat -->
+  <div class="rpanel" data-rp="salat" hidden>
+    <h2>La prière (<em>ṣalāt</em>)</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Les 5 prières et leurs unités (<em>rakʿa</em>)</h3>
+        <table class="mini"><thead><tr><th>Prière</th><th>Moment</th><th>Rakʿa</th><th>Récitation</th></tr></thead><tbody>
+          <tr><td><strong>Fajr</strong> (Ṣubḥ)</td><td>Aube</td><td>2</td><td>À voix haute</td></tr>
+          <tr><td><strong>Ẓuhr</strong></td><td>Après le zénith</td><td>4</td><td>À voix basse</td></tr>
+          <tr><td><strong>ʿAṣr</strong></td><td>Après-midi</td><td>4</td><td>À voix basse</td></tr>
+          <tr><td><strong>Maghrib</strong></td><td>Coucher du soleil</td><td>3</td><td>Haute (2 premières)</td></tr>
+          <tr><td><strong>ʿIshāʾ</strong></td><td>Nuit</td><td>4</td><td>Haute (2 premières)</td></tr>
+        </tbody></table>
+        <div class="mnemo" style="margin-top:10px"><p><b>« 2-4-4-3-4 = 17 »</b> : comme un numéro de téléphone. Une seule prière est <b>impaire</b> : le Maghrib (3), au coucher du soleil. Les deux prières où le soleil est haut (Ẓuhr, ʿAṣr) sont <b>silencieuses</b>.</p></div>
+      </div>
+      <div class="card"><h3>Les conditions (avant de commencer)</h3><ul class="small">
+        <li>Être musulman, sain d'esprit, et avoir atteint la puberté pour l'obligation.</li>
+        <li>Être en état de pureté (ablution faite).</li>
+        <li>Corps, vêtements et lieu propres.</li>
+        <li>Couvrir sa nudité (<em>ʿawra</em>) : pour la femme, tout le corps sauf le visage et les mains.</li>
+        <li>Se tourner vers la <em>qibla</em> (la Kaaba).</li>
+        <li>L'heure de la prière doit être entrée.</li></ul>
+        <div class="mnemo" style="margin-top:10px"><p><b>« P-P-H-Q »</b> : <b>P</b>ur (ablution), <b>P</b>ropre (corps, habit, lieu), <b>H</b>abillé (nudité couverte), <b>Q</b>ibla… et à l'<b>heure</b>.</p></div>
+      </div>
+    </div>
+
+    <h3 class="section-head">Les obligations de la prière (école malikite)</h3>
+    <p class="small">Le <em>Mukhtaṣar</em> d'al-Akhḍarī, manuel malikite très enseigné dans les daaras et écoles coraniques, compte <strong>14 obligations</strong> :</p>
+    <div class="grid g3" id="salatFard"></div>
+    <div class="mnemo"><div class="kicker">Moyen mnémotechnique</div><p>Retenez la prière comme une suite de <b>postures</b>, chacune obligatoire avec son <b>retour</b> et un moment de <b>calme</b> : <b>« Je me lève, je m'incline, je me relève, je me prosterne, je me relève, et je salue assis — calmement, dans l'ordre. »</b> Ajoutez les 3 « portes d'entrée » : l'intention, le « Allāhu akbar » d'ouverture debout, la Fātiḥa debout.</p></div>
+
+    <h3 class="section-head">Les principales sunan de la prière (malikite)</h3>
+    <ul class="small cols">
+      <li>Réciter une sourate après la Fātiḥa dans les 2 premières rakʿa.</li>
+      <li>Se tenir debout pendant cette sourate.</li>
+      <li>Réciter à voix haute ou basse selon la prière.</li>
+      <li>Tous les « Allāhu akbar » sauf celui d'ouverture.</li>
+      <li>Dire « Samiʿa Llāhu liman ḥamidah » en se relevant.</li>
+      <li>Les deux formules du tashahhud et les positions assises correspondantes.</li>
+      <li>Se prosterner aussi sur le nez (front obligatoire).</li>
+      <li>Le second salut, pour celui qui prie derrière un imam.</li>
+    </ul>
+    <div class="note">Divergences utiles : chez les <strong>hanafites</strong>, la Fātiḥa, la première position assise et la tranquillité sont des <em>wājib</em> (pas des <em>farḍ</em>) ; chez les <strong>chaféites</strong>, réciter le dernier tashahhud et la prière sur le Prophète sont obligatoires. Beaucoup de malikites prient <strong>les bras le long du corps</strong> (<em>sadl</em>), les autres écoles posent la main droite sur la gauche (<em>qabḍ</em>) ; les deux pratiques sont reconnues. Les malikites terminent par un seul salut à droite, les autres écoles par deux saluts.</div>
+
+    <h3 class="section-head">Déroulé d'une prière de 2 rakʿa (Fajr)</h3>
+    <ol class="steps" id="salatSteps"></ol>
+    <p class="small muted">Pour 3 ou 4 rakʿa : après le premier tashahhud (fin de la 2<sup>e</sup> rakʿa), on se relève en disant « Allāhu akbar » et on continue avec la Fātiḥa seule, puis on termine par le dernier tashahhud et le salut.</p>
+
+    <h3 class="section-head">Ce qui annule la prière</h3>
+    <div class="grid g3">
+      <div class="card small">Parler volontairement, hors de la prière.</div>
+      <div class="card small">Manger ou boire.</div>
+      <div class="card small">Rire aux éclats.</div>
+      <div class="card small">Perdre ses ablutions.</div>
+      <div class="card small">Omettre volontairement une obligation.</div>
+      <div class="card small">Se détourner de la qibla, découvrir sa nudité.</div>
+    </div>
+  </div>
+
+  <!-- Sahw -->
+  <div class="rpanel" data-rp="sahw" hidden>
+    <h2>Les oublis dans la prière (<em>sujūd as-sahw</em>)</h2>
+    <p>Quand on oublie une sunna confirmée ou qu'on ajoute un acte par erreur, on répare par <strong>deux prosternations</strong> supplémentaires, dites « prosternations de l'oubli ». Un <strong>pilier</strong> (obligation) oublié, lui, ne se répare pas par la prosternation : il faut le refaire.</p>
+    <div class="grid g2">
+      <div class="card"><span class="pill">Malikite</span><h3 style="margin-top:8px">Manque → avant · Ajout → après</h3><p class="small">Si l'on a <strong>omis</strong> une sunna : 2 prosternations <strong>avant</strong> le salut (<em>qablī</em>). Si l'on a <strong>ajouté</strong> quelque chose (une rakʿa en trop, par exemple) : 2 prosternations <strong>après</strong> le salut, suivies d'un tashahhud et d'un salut (<em>baʿdī</em>). Manque et ajout ensemble : avant.</p></div>
+      <div class="card"><span class="pill gold">Autres écoles</span><h3 style="margin-top:8px">Une règle plus simple</h3><p class="small"><strong>Hanafites</strong> : toujours après le salut. <strong>Chaféites</strong> : toujours avant le salut. <strong>Hanbalites</strong> : en principe avant, sauf dans quelques cas rapportés du Prophète.</p></div>
+    </div>
+    <div class="mnemo"><div class="kicker">Moyen mnémotechnique malikite</div><p class="big">« Il <b>m</b>anque ? <b>Av</b>ant. J'<b>aj</b>oute ? <b>Ap</b>rès. »</p><p class="small">Le « <b>m</b>oins » va devant, le « <b>plus</b> » va derrière, comme dans une file d'attente : celui qui manque passe devant. En arabe, les étudiants récitent : <em>an-naqṣu qablu wa z-ziyādatu baʿdu</em>.</p></div>
+    <div class="card"><h3>Le doute</h3><p class="small">Si l'on doute du nombre de rakʿa faites (3 ou 4 ?), on retient le <strong>plus petit nombre</strong>, on complète, puis on fait la prosternation de l'oubli. C'est l'avis des malikites, chaféites et hanbalites, fondé sur un hadith rapporté par Muslim (n° 571).</p></div>
+  </div>
+
+  <p class="note" style="margin-top:22px">Sources : Coran 4:43 et 5:6 ; Ṣaḥīḥ d'al-Bukhārī et de Muslim ; <em>Mukhtaṣar</em> d'al-Akhḍarī et <em>al-Murshid al-muʿīn</em> d'Ibn ʿĀshir (école malikite) ; ʿAbd al-Raḥmān al-Jazīrī, <em>al-Fiqh ʿalā l-madhāhib al-arbaʿa</em> (comparaison des écoles). Pour une question pratique personnelle, demandez à un imam ou à un enseignant de votre école.</p>
+</section>
+
+<!-- ================= MEMORISER ================= -->
+<section class="page" id="p-memoriser" data-page="memoriser" hidden>
+  <div class="kicker">Apprendre par cœur</div>
+  <h1>Mémoriser les sourates</h1>
+  <p class="lead">Des techniques éprouvées, utilisées dans les daaras, les écoles coraniques et les instituts de mémorisation, et un outil pour s'entraîner sur les courtes sourates.</p>
+
+  <div class="section-head"><h2>10 techniques qui marchent</h2></div>
+  <div class="grid g2" id="memoTips"></div>
+
+  <div class="section-head"><h2>Un programme simple : « nouveau, récent, ancien »</h2></div>
+  <div class="grid g3">
+    <div class="card"><span class="pill">Chaque jour</span><h3 style="margin-top:8px">1. Le nouveau</h3><p class="small">Quelques versets nouveaux (3 à 5 pour commencer). Écoutez, lisez, répétez jusqu'à pouvoir les réciter sans regarder.</p></div>
+    <div class="card"><span class="pill">Chaque jour</span><h3 style="margin-top:8px">2. Le récent</h3><p class="small">Révisez ce que vous avez appris dans les 7 derniers jours. C'est là que la mémoire se fixe.</p></div>
+    <div class="card"><span class="pill gold">En rotation</span><h3 style="margin-top:8px">3. L'ancien</h3><p class="small">Une portion de ce qui est déjà acquis, de façon à tout repasser en une à deux semaines. Sans révision, on oublie.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:8px">Cette méthode est connue en Asie du Sud sous le nom de <em>sabaq, sabqī, manzil</em>. Dans les daaras d'Afrique de l'Ouest, l'élève écrit sa leçon sur une tablette en bois (<em>alluwa</em>), la récite jusqu'à la savoir, la fait vérifier par le maître, puis l'efface pour la suivante.</p>
+
+  <div class="section-head"><h2>S'entraîner</h2><p class="muted">Choisissez une sourate et un mode. Récitez à voix haute, puis vérifiez.</p></div>
+  <div class="card trainer">
+    <div class="toolbar" style="margin-top:0">
+      <select id="trSurah" aria-label="Sourate à travailler"></select>
+      <select id="trMode" aria-label="Mode d'entraînement">
+        <option value="lire">1. Lire et écouter</option>
+        <option value="premier">2. Premier mot de chaque verset</option>
+        <option value="masque">3. Mots masqués</option>
+        <option value="suite">4. Trouver le verset suivant</option>
+      </select>
+      <label class="small" id="trLevelWrap">Masquer <input type="range" id="trLevel" min="10" max="100" step="10" value="40" aria-label="Pourcentage de mots masqués"> <span id="trLevelVal">40 %</span></label>
+      <label class="small"><input type="checkbox" id="trTranslit" checked> Translittération</label>
+    </div>
+    <div id="trBody"></div>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <div class="row"><button class="btn ghost" type="button" id="trReveal">Tout afficher</button><button class="btn ghost" type="button" id="trShuffle">Nouveau tirage</button></div>
+      <div class="row"><button class="btn" type="button" id="trCount">J'ai récité ✓</button><span class="small muted" id="trCountVal"></span></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:8px">L'écoute d'un récitateur reste indispensable pour la prononciation : par exemple sur <a href="https://quran.com/fr" target="_blank" rel="noopener">quran.com</a>. Le texte arabe suit l'écriture du Coran de Médine (lecture de Ḥafṣ) ; vérifiez-le sur un mushaf.</p>
+</section>
+
+<!-- ================= PROPHETES ================= -->
+<section class="page" id="p-prophetes" data-page="prophetes" hidden>
+  <div class="kicker">Récits coraniques</div>
+  <h1>Les histoires des prophètes</h1>
+  <p class="lead">Le Coran nomme 25 prophètes et messagers. Voici leurs histoires principales, avec des anecdotes marquantes et les versets où les lire. Pour les musulmans, ces récits ne sont pas des légendes : ce sont des leçons de foi, de patience et de confiance en Dieu.</p>
+  <div class="toolbar"><input type="search" id="prSearch" placeholder="Chercher un prophète (Souleymane, Moïse, Joseph…)" aria-label="Chercher un prophète"></div>
+  <div class="grid g2" id="prophetes"></div>
+  <div class="card" style="margin-top:18px"><h3>Les 25 prophètes nommés dans le Coran</h3><p class="small" id="prList"></p></div>
+  <p class="note" style="margin-top:16px">Sources : le Coran (références à chaque récit) ; Ibn Kathīr, <em>Qiṣaṣ al-anbiyāʾ</em> (Histoires des prophètes) et <em>Tafsīr</em>. Les détails qui ne figurent pas dans le Coran ou les hadiths authentiques sont signalés comme venant de la tradition.</p>
+</section>
+
 <!-- ================= HISTOIRE ================= -->
 <section class="page" id="p-histoire" data-page="histoire" hidden>
   <div class="kicker">Histoire</div>
@@ -336,6 +631,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   </div>
   <div class="grid g2" style="margin-top:16px" id="versets"></div>
   <p class="note" style="margin-top:16px">Traductions du sens établies d'après les traductions françaises de référence (notamment Muhammad Hamidullah et Denise Masson) et à vérifier sur un texte de référence, par exemple <a href="https://quran.com/fr" target="_blank" rel="noopener">quran.com</a> ou <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>.</p>
+
+  <div class="section-head"><h2>Sourates expliquées</h2><p class="muted">Texte arabe, translittération, traduction du sens, explication et contexte de révélation (<em>asbāb al-nuzūl</em>). Pour s'entraîner à les réciter, voir l'onglet <a href="#memoriser">Mémoriser</a>.</p></div>
+  <div class="seg" id="tafsirSeg" role="tablist" aria-label="Choisir une sourate"></div>
+  <article class="card" id="tafsirView"></article>
+  <p class="note" style="margin-top:12px">Le « contexte de révélation » vient de récits rapportés par les compagnons et rassemblés par les commentateurs (al-Wāḥidī, al-Ṭabarī, Ibn Kathīr). Leur authenticité varie ; quand les savants divergent, c'est indiqué. Le texte arabe suit le Coran de Médine (lecture de Ḥafṣ) ; vérifiez-le sur un mushaf ou sur <a href="https://quran.com/fr" target="_blank" rel="noopener">quran.com</a>.</p>
 
   <div class="section-head"><h2>Les 114 sourates</h2></div>
   <div class="toolbar">
@@ -489,7 +789,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 <footer>
   <div class="wrap">
     <p><strong>Découvrir l'islam</strong> · application pédagogique, contenu descriptif et neutre.</p>
-    <p>Sources principales : le Coran (édition du Caire, 1924 ; traductions de M. Hamidullah et D. Masson) ; Ṣaḥīḥ d'al-Bukhārī et de Muslim ; <em>Encyclopaedia of Islam</em> (Brill) ; Pew Research Center ; Hugh Kennedy, <em>The Prophet and the Age of the Caliphates</em> ; Ira Lapidus, <em>A History of Islamic Societies</em>.</p>
+    <p>Sources principales : le Coran (édition du Caire, 1924 ; traductions de M. Hamidullah et D. Masson) ; Ṣaḥīḥ d'al-Bukhārī et de Muslim ; <em>Encyclopaedia of Islam</em> (Brill) ; Pew Research Center ; Hugh Kennedy, <em>The Prophet and the Age of the Caliphates</em> ; Ira Lapidus, <em>A History of Islamic Societies</em> ; Ibn Kathīr, <em>Tafsīr</em> et <em>Qiṣaṣ al-anbiyāʾ</em> ; al-Wāḥidī, <em>Asbāb al-nuzūl</em> ; al-Akhḍarī, <em>Mukhtaṣar</em> ; al-Jazīrī, <em>al-Fiqh ʿalā l-madhāhib al-arbaʿa</em>.</p><p>Version 1.1</p>
   </div>
 </footer>
 
@@ -538,11 +838,12 @@ var EVENTS=[
  {d:"v. 613",p:"prophete",t:"Début de la prédication publique",x:"Le message monothéiste heurte l'aristocratie de La Mecque, qui vit du pèlerinage aux idoles de la Kaaba. Les premiers convertis sont persécutés."},
  {d:"615",p:"prophete",t:"Émigration en Abyssinie",x:"Un groupe de musulmans trouve refuge auprès du négus (roi) chrétien d'Éthiopie."},
  {d:"619",p:"prophete",t:"« L'année de la tristesse »",x:"Mort de Khadīja et d'Abū Ṭālib, qui protégeait Muhammad."},
- {d:"622",p:"prophete",t:"L'Hégire",x:"Muhammad et ses compagnons émigrent à Yathrib, qui devient Médine (« la ville du Prophète »). An 1 du calendrier musulman. Une première communauté politique s'organise."},
+ {d:"622",p:"prophete",t:"L'Hégire",x:"Muhammad et ses compagnons émigrent à Yathrib, qui devient Médine (« la ville du Prophète »). An 1 du calendrier musulman. Une première communauté politique s'organise, régie par un pacte entre musulmans, tribus arabes et tribus juives de la ville, appelé « Constitution de Médine »."},
  {d:"624",p:"prophete",t:"Bataille de Badr",x:"Première victoire des musulmans de Médine contre les Mecquois."},
  {d:"625 – 627",p:"prophete",t:"Batailles de Uḥud et du Fossé",x:"Défaite à Uḥud, puis siège de Médine repoussé grâce à une tranchée."},
  {d:"628",p:"prophete",t:"Trêve d'al-Ḥudaybiya",x:"Accord de paix avec La Mecque."},
  {d:"630",p:"prophete",t:"Entrée à La Mecque",x:"La ville se rend presque sans combat. Les idoles de la Kaaba sont détruites."},
+ {d:"v. 621",p:"prophete",t:"Le Voyage nocturne et l'Ascension",x:"Selon la tradition, le Prophète est transporté de La Mecque à Jérusalem (al-Isrāʾ, Coran 17:1), puis élevé à travers les cieux (al-Miʿrāj). Les cinq prières quotidiennes sont alors prescrites."},
  {d:"632",p:"prophete",t:"Pèlerinage d'adieu et mort du Prophète",x:"Muhammad meurt à Médine. La question de sa succession ouvre une nouvelle période."},
  {d:"632 – 661",p:"califes",t:"Les quatre premiers califes",x:"Abū Bakr (632-634), ʿUmar (634-644), ʿUthmān (644-656), ʿAlī (656-661). Les sunnites les appellent les « bien guidés » (rāshidūn). Conquêtes rapides : Syrie, Irak, Égypte, Perse."},
  {d:"v. 650",p:"califes",t:"Version de référence du Coran",x:"Le calife ʿUthmān fait copier un texte unifié et l'envoie dans les grandes villes."},
@@ -552,11 +853,21 @@ var EVENTS=[
  {d:"711",p:"omeyyades",t:"Entrée dans la péninsule Ibérique",x:"Début d'al-Andalus, qui durera près de 800 ans."},
  {d:"750 – 1258",p:"abbassides",t:"Califat abbasside (Bagdad)",x:"Bagdad, fondée en 762, devient l'une des plus grandes villes du monde. Âge d'or des sciences, de la philosophie et des traductions."},
  {d:"IXe s.",p:"abbassides",t:"La « Maison de la sagesse »",x:"À Bagdad, des savants traduisent en arabe les textes grecs, perses et indiens. Al-Khwārizmī y travaille : son nom a donné le mot « algorithme »."},
+ {d:"VIIIe – IXe s.",p:"abbassides",t:"Les quatre imams des écoles sunnites",x:"Abū Ḥanīfa (m. 767, Kūfa), Mālik ibn Anas (m. 795, Médine, auteur d'al-Muwaṭṭaʾ), al-Shāfiʿī (m. 820, fondateur de la science des fondements du droit) et Aḥmad ibn Ḥanbal (m. 855, Bagdad). Leurs disciples forment les écoles hanafite, malikite, chaféite et hanbalite."},
+ {d:"IXe s.",p:"abbassides",t:"Les grands recueils de hadiths",x:"Al-Bukhārī (m. 870) et Muslim (m. 875) compilent les deux recueils de hadiths considérés comme les plus authentiques par les sunnites. Chez les chiites, al-Kulaynī (m. 941) compile al-Kāfī."},
  {d:"756 – 1031",p:"abbassides",t:"Omeyyades de Cordoue",x:"Un survivant omeyyade fonde un émirat en al-Andalus, devenu califat en 929. Cordoue rayonne en Europe."},
  {d:"909 – 1171",p:"abbassides",t:"Califat fatimide (chiite)",x:"Fonde Le Caire en 969 et la mosquée-université al-Azhar."},
  {d:"1096 – 1291",p:"abbassides",t:"Les croisades",x:"Expéditions latines au Proche-Orient. Saladin reprend Jérusalem en 1187."},
  {d:"1258",p:"abbassides",t:"Prise de Bagdad par les Mongols",x:"Fin du califat abbasside de Bagdad. Les Mongols de l'Ilkhanat se convertiront ensuite à l'islam."},
- {d:"1235 – 1600",p:"empires",t:"Islam en Afrique de l'Ouest",x:"Empires du Mali puis Songhaï. Tombouctou devient un centre d'étude réputé. Pèlerinage fastueux de Mansa Moussa en 1324."},
+ {d:"v. 1040",p:"afrique",t:"War Jabi, roi du Tekrour",x:"Le souverain du Tekrour, dans la vallée du fleuve Sénégal, est l'un des premiers rois d'Afrique de l'Ouest à adopter l'islam, selon le géographe andalou al-Bakrī (1068). Les Toucouleurs (Haalpulaar) sont les héritiers de ce royaume."},
+ {d:"1040 – 1147",p:"afrique",t:"Les Almoravides",x:"Mouvement religieux né chez les Berbères Sanhaja du Sahara occidental, autour du prédicateur ʿAbd Allāh ibn Yāsīn. Ils fondent Marrakech (v. 1070), unissent le Maghreb et al-Andalus, et diffusent l'école malikite, aujourd'hui majoritaire en Afrique de l'Ouest."},
+ {d:"1235 – 1600",p:"afrique",t:"Empires du Mali et Songhaï",x:"Le Mali, fondé par Soundiata Keïta, puis le Songhaï dominent le Sahel. Tombouctou et sa mosquée de Sankoré deviennent un grand centre d'études. Pèlerinage fastueux de Mansa Moussa à La Mecque en 1324, puis de l'askia Mohammed en 1496-1497."},
+ {d:"1804 – 1903",p:"afrique",t:"Le califat de Sokoto",x:"Le savant peul Usman dan Fodio lance un mouvement de réforme dans le nord de l'actuel Nigeria et fonde un vaste État."},
+ {d:"1852 – 1864",p:"afrique",t:"El Hadj Omar Tall",x:"Savant toucouleur né au Fouta-Toro (v. 1797), maître de la confrérie Tijaniyya, il fonde un empire de la Sénégambie au Niger (Ségou). Il meurt en 1864 près de Bandiagara."},
+ {d:"1883",p:"afrique",t:"Seydina Limamou Laye et les Layènes",x:"À Yoff, près de Dakar, Seydina Limamou Laye (1843-1909) proclame sa mission. Ses disciples, les Layènes, sont surtout présents parmi les Lébous de la presqu'île du Cap-Vert."},
+ {d:"1883 – 1927",p:"afrique",t:"Cheikh Ahmadou Bamba et la Mouridiyya",x:"Né vers 1853, il fonde la confrérie mouride et la ville de Touba (1887). L'administration coloniale française l'exile au Gabon (1895-1902) puis en Mauritanie. Le Grand Magal de Touba, le 18 safar, commémore son départ en exil. Il meurt en 1927."},
+ {d:"1902",p:"afrique",t:"El Hadji Malick Sy à Tivaouane",x:"El Hadji Malick Sy (1855-1922) s'installe à Tivaouane, qui devient le principal foyer de la Tijaniyya au Sénégal. Le Gamou de Tivaouane célèbre la naissance du Prophète (Mawlid)."},
+ {d:"1929 – 1975",p:"afrique",t:"Cheikh Ibrahima Niass",x:"Depuis Kaolack (Médina Baye), Cheikh Ibrahima Niass (1900-1975) lance la « Fayḍa » tijane, qui rassemble des millions de fidèles au Nigeria, au Ghana, au Niger et au-delà."},
  {d:"1299 – 1922",p:"empires",t:"Empire ottoman",x:"Prise de Constantinople (Istanbul) en 1453. Les sultans portent le titre de calife. Empire étendu des Balkans à l'Afrique du Nord."},
  {d:"1492",p:"empires",t:"Chute de Grenade",x:"Fin du dernier royaume musulman de la péninsule Ibérique."},
  {d:"1501 – 1736",p:"empires",t:"Empire safavide (Perse)",x:"Le chiisme duodécimain devient religion d'État en Iran."},
@@ -566,8 +877,8 @@ var EVENTS=[
  {d:"1945 – 1975",p:"contemporain",t:"Indépendances",x:"Création de nombreux États à majorité musulmane : Indonésie, Pakistan, Maroc, Tunisie, Algérie, Sénégal…"},
  {d:"Aujourd'hui",p:"contemporain",t:"Une religion mondiale",x:"Environ 2 milliards de musulmans, présents sur tous les continents, dans une grande diversité de cultures et de courants."}
 ];
-var PERIODS={prophete:"Le Prophète",califes:"Premiers califes",omeyyades:"Omeyyades",abbassides:"Abbassides",empires:"Grands empires",contemporain:"Époque contemporaine"};
-var BARS=[["Vie du Prophète",570,632,1],["Premiers califes",632,661],["Omeyyades",661,750],["Abbassides",750,1258],["Al-Andalus",711,1492],["Fatimides",909,1171],["Ottomans",1299,1922],["Safavides",1501,1736],["Moghols",1526,1857],["États modernes",1945,2025,1]];
+var PERIODS={prophete:"Le Prophète",califes:"Premiers califes",omeyyades:"Omeyyades",abbassides:"Abbassides",empires:"Grands empires",afrique:"Afrique de l'Ouest",contemporain:"Époque contemporaine"};
+var BARS=[["Vie du Prophète",570,632,1],["Premiers califes",632,661],["Omeyyades",661,750],["Abbassides",750,1258],["Al-Andalus",711,1492],["Fatimides",909,1171],["Ottomans",1299,1922],["Afrique de l'Ouest",1040,2025],["Safavides",1501,1736],["Moghols",1526,1857],["États modernes",1945,2025,1]];
 
 var SOURATES="Al-Fātiḥa|L'Ouverture|7|M;Al-Baqara|La Vache|286|Md;Āl ʿImrān|La Famille de ʿImrān|200|Md;An-Nisāʾ|Les Femmes|176|Md;Al-Māʾida|La Table servie|120|Md;Al-Anʿām|Les Bestiaux|165|M;Al-Aʿrāf|Les Murailles|206|M;Al-Anfāl|Le Butin|75|Md;At-Tawba|Le Repentir|129|Md;Yūnus|Jonas|109|M;Hūd|Hūd|123|M;Yūsuf|Joseph|111|M;Ar-Raʿd|Le Tonnerre|43|Md;Ibrāhīm|Abraham|52|M;Al-Ḥijr|Al-Hijr|99|M;An-Naḥl|Les Abeilles|128|M;Al-Isrāʾ|Le Voyage nocturne|111|M;Al-Kahf|La Caverne|110|M;Maryam|Marie|98|M;Ṭā-Hā|Ṭā-Hā|135|M;Al-Anbiyāʾ|Les Prophètes|112|M;Al-Ḥajj|Le Pèlerinage|78|Md;Al-Muʾminūn|Les Croyants|118|M;An-Nūr|La Lumière|64|Md;Al-Furqān|Le Discernement|77|M;Ash-Shuʿarāʾ|Les Poètes|227|M;An-Naml|Les Fourmis|93|M;Al-Qaṣaṣ|Le Récit|88|M;Al-ʿAnkabūt|L'Araignée|69|M;Ar-Rūm|Les Romains|60|M;Luqmān|Luqmān|34|M;As-Sajda|La Prosternation|30|M;Al-Aḥzāb|Les Coalisés|73|Md;Sabaʾ|Saba|54|M;Fāṭir|Le Créateur|45|M;Yā-Sīn|Yā-Sīn|83|M;Aṣ-Ṣāffāt|Les Rangés|182|M;Ṣād|Ṣād|88|M;Az-Zumar|Les Groupes|75|M;Ghāfir|Le Pardonneur|85|M;Fuṣṣilat|Les Versets détaillés|54|M;Ash-Shūrā|La Consultation|53|M;Az-Zukhruf|L'Ornement|89|M;Ad-Dukhān|La Fumée|59|M;Al-Jāthiya|L'Agenouillée|37|M;Al-Aḥqāf|Al-Ahqaf|35|M;Muḥammad|Muhammad|38|Md;Al-Fatḥ|La Victoire éclatante|29|Md;Al-Ḥujurāt|Les Appartements|18|Md;Qāf|Qāf|45|M;Adh-Dhāriyāt|Qui éparpillent|60|M;Aṭ-Ṭūr|At-Tur (le mont)|49|M;An-Najm|L'Étoile|62|M;Al-Qamar|La Lune|55|M;Ar-Raḥmān|Le Tout Miséricordieux|78|Md;Al-Wāqiʿa|L'Événement|96|M;Al-Ḥadīd|Le Fer|29|Md;Al-Mujādila|La Discussion|22|Md;Al-Ḥashr|L'Exode|24|Md;Al-Mumtaḥana|L'Éprouvée|13|Md;Aṣ-Ṣaff|Le Rang|14|Md;Al-Jumuʿa|Le Vendredi|11|Md;Al-Munāfiqūn|Les Hypocrites|11|Md;At-Taghābun|La Grande Perte|18|Md;Aṭ-Ṭalāq|Le Divorce|12|Md;At-Taḥrīm|L'Interdiction|12|Md;Al-Mulk|La Royauté|30|M;Al-Qalam|La Plume|52|M;Al-Ḥāqqa|Celle qui montre la vérité|52|M;Al-Maʿārij|Les Voies d'ascension|44|M;Nūḥ|Noé|28|M;Al-Jinn|Les Djinns|28|M;Al-Muzzammil|L'Enveloppé|20|M;Al-Muddaththir|Le Revêtu d'un manteau|56|M;Al-Qiyāma|La Résurrection|40|M;Al-Insān|L'Homme|31|Md;Al-Mursalāt|Les Envoyés|50|M;An-Nabaʾ|La Nouvelle|40|M;An-Nāziʿāt|Les Anges qui arrachent les âmes|46|M;ʿAbasa|Il s'est renfrogné|42|M;At-Takwīr|L'Obscurcissement|29|M;Al-Infiṭār|La Rupture|19|M;Al-Muṭaffifīn|Les Fraudeurs|36|M;Al-Inshiqāq|La Déchirure|25|M;Al-Burūj|Les Constellations|22|M;Aṭ-Ṭāriq|L'Astre nocturne|17|M;Al-Aʿlā|Le Très-Haut|19|M;Al-Ghāshiya|L'Enveloppante|26|M;Al-Fajr|L'Aube|30|M;Al-Balad|La Cité|20|M;Ash-Shams|Le Soleil|15|M;Al-Layl|La Nuit|21|M;Aḍ-Ḍuḥā|Le Jour montant|11|M;Ash-Sharḥ|L'Ouverture de la poitrine|8|M;At-Tīn|Le Figuier|8|M;Al-ʿAlaq|L'Adhérence|19|M;Al-Qadr|La Destinée|5|M;Al-Bayyina|La Preuve|8|Md;Az-Zalzala|La Secousse|8|Md;Al-ʿĀdiyāt|Les Coursiers|11|M;Al-Qāriʿa|Le Fracas|11|M;At-Takāthur|La Course aux richesses|8|M;Al-ʿAṣr|Le Temps|3|M;Al-Humaza|Le Calomniateur|9|M;Al-Fīl|L'Éléphant|5|M;Quraysh|Quraysh|4|M;Al-Māʿūn|L'Ustensile|7|M;Al-Kawthar|L'Abondance|3|M;Al-Kāfirūn|Les Infidèles|6|M;An-Naṣr|Le Secours|3|Md;Al-Masad|Les Fibres|5|M;Al-Ikhlāṣ|Le Monothéisme pur|4|M;Al-Falaq|L'Aube naissante|5|M;An-Nās|Les Hommes|6|M"
  .split(";").map(function(s,i){var p=s.split("|");return {n:i+1,name:p[0],fr:p[1],v:+p[2],per:p[3]}});
@@ -593,6 +904,29 @@ var LECONS=[
 ];
 
 var QUIZ=[
+ {th:"Rites",q:"Combien d'obligations compte la petite ablution chez les malikites ?",o:["4","5","7","10"],a:2,e:"Intention, visage, bras, tête, pieds, frottement, continuité. Moyen mnémotechnique : « Ici Vous Baignez Tête et Pieds, Frottez Constamment »."},
+ {th:"Rites",q:"Quelle partie du corps est essuyée et non lavée pendant l'ablution ?",o:["Les pieds","La tête","Le visage","Les bras"],a:1,e:"On passe les mains mouillées sur la tête (Coran 5:6). Les malikites et hanbalites essuient toute la tête, les chaféites une partie, les hanafites un quart."},
+ {th:"Rites",q:"Qu'est-ce qui annule l'ablution selon toutes les écoles ?",o:["Saigner du nez","Le sommeil profond","Manger de la viande de chameau","Toucher une personne de l'autre sexe"],a:1,e:"Besoins naturels, sommeil profond et perte de conscience annulent l'ablution pour tous. Les trois autres causes font l'objet de divergences."},
+ {th:"Rites",q:"Combien de rakʿa compte la prière du Maghrib ?",o:["2","3","4","5"],a:1,e:"C'est la seule prière obligatoire impaire : 2-4-4-3-4."},
+ {th:"Rites",q:"Combien de rakʿa obligatoires fait-on par jour ?",o:["5","12","17","20"],a:2,e:"2 + 4 + 4 + 3 + 4 = 17."},
+ {th:"Rites",q:"Que fait-on quand il n'y a pas d'eau pour les ablutions ?",o:["On ne prie pas","On reporte la prière","On fait l'ablution sèche (tayammum)","On prie sans purification"],a:2,e:"Le tayammum, avec une terre pure, remplace la petite et la grande ablution (Coran 4:43 et 5:6)."},
+ {th:"Rites",q:"Selon les malikites, si l'on oublie une sunna dans la prière, où place-t-on les prosternations de l'oubli ?",o:["Avant le salut","Après le salut","On recommence la prière","On ne fait rien"],a:0,e:"« Il manque ? Avant. J'ajoute ? Après. » Un manque se répare avant le salut, un ajout après."},
+ {th:"Rites",q:"Que dit-on pendant l'inclinaison (rukūʿ) ?",o:["Subḥāna rabbiya l-aʿlā","Subḥāna rabbiya l-ʿaẓīm","Allāhu akbar","Āmīn"],a:1,e:"« Gloire à mon Seigneur l'Immense ». En prosternation, on dit « Subḥāna rabbiya l-aʿlā » (le Très-Haut)."},
+ {th:"Rites",q:"Quel statut désigne un acte recommandé mais non obligatoire ?",o:["Farḍ","Ḥarām","Sunna","Makrūh"],a:2,e:"Sunna, mandūb ou mustaḥabb : récompensé si on le fait, pas de faute si on l'omet."},
+ {th:"Prophètes",q:"Quel prophète entendit une fourmi avertir les siennes ?",o:["Dāwūd","Sulaymān","Mūsā","Nūḥ"],a:1,e:"Sulaymān (Salomon) sourit en l'entendant et remercia Dieu (Coran 27:18-19)."},
+ {th:"Prophètes",q:"Quel oiseau apporte à Sulaymān la nouvelle de la reine de Saba ?",o:["Le corbeau","La colombe","La huppe","L'aigle"],a:2,e:"La huppe (al-hudhud), Coran 27:20-28."},
+ {th:"Prophètes",q:"Qui fut avalé par un grand poisson ?",o:["Yūnus","Ayyūb","Yūsuf","Ilyās"],a:0,e:"Yūnus (Jonas). Son invocation : « Lā ilāha illā anta, subḥānaka, innī kuntu mina ẓ-ẓālimīn » (21:87)."},
+ {th:"Prophètes",q:"Avec qui Ibrāhīm éleva-t-il les fondations de la Kaaba ?",o:["Isḥāq","Ismāʿīl","Lūṭ","Yaʿqūb"],a:1,e:"Avec son fils Ismāʿīl (Coran 2:127)."},
+ {th:"Prophètes",q:"Quelle histoire le Coran appelle-t-il « la plus belle des histoires » ?",o:["Celle de Mūsā","Celle de Yūsuf","Celle de Nūḥ","Celle d'Adam"],a:1,e:"L'histoire de Yūsuf (Joseph), racontée en entier dans la sourate 12 (12:3)."},
+ {th:"Prophètes",q:"Quel prophète parla dans son berceau ?",o:["ʿĪsā","Yaḥyā","Mūsā","Muḥammad"],a:0,e:"ʿĪsā (Jésus) défend sa mère Maryam : « Je suis le serviteur de Dieu » (19:30)."},
+ {th:"Prophètes",q:"Qui vainquit Jālūt (Goliath) ?",o:["Sulaymān","Dāwūd","Hārūn","Ṭālūt"],a:1,e:"Le jeune Dāwūd (David), futur roi et prophète (Coran 2:251)."},
+ {th:"Prophètes",q:"Quel prophète est le modèle de la patience dans la maladie ?",o:["Ayyūb","Hūd","Ṣāliḥ","Shuʿayb"],a:0,e:"Ayyūb (Job) : « Le mal m'a touché, et Tu es le plus miséricordieux » (21:83)."},
+ {th:"Coran",q:"Quelle sourate fut révélée en réponse à Abū Lahab ?",o:["Al-Kawthar","Al-Masad","Al-Fīl","Quraysh"],a:1,e:"Al-Masad (111), après qu'Abū Lahab eut insulté le Prophète sur la colline d'al-Ṣafā (al-Bukhārī n° 4971)."},
+ {th:"Coran",q:"Quelle sourate « équivaut à un tiers du Coran » selon un hadith ?",o:["Al-Fātiḥa","Yā-Sīn","Al-Ikhlāṣ","An-Nās"],a:2,e:"Al-Ikhlāṣ (112), al-Bukhārī n° 5013."},
+ {th:"Coran",q:"Quelle sourate évoque l'armée d'Abraha venue détruire la Kaaba ?",o:["Al-Fīl","Al-Burūj","Al-Fajr","Al-Qadr"],a:0,e:"Al-Fīl, « L'Éléphant » (105)."},
+ {th:"Histoire",q:"Qui a fondé la confrérie mouride et la ville de Touba ?",o:["El Hadji Malick Sy","Cheikh Ahmadou Bamba","El Hadj Omar Tall","Cheikh Ibrahima Niass"],a:1,e:"Cheikh Ahmadou Bamba (v. 1853-1927). Le Grand Magal commémore son départ en exil."},
+ {th:"Histoire",q:"Quel mouvement du XIe siècle a diffusé l'école malikite en Afrique de l'Ouest ?",o:["Les Fatimides","Les Almoravides","Les Ottomans","Les Abbassides"],a:1,e:"Les Almoravides, nés chez les Berbères Sanhaja du Sahara occidental."},
+ {th:"Histoire",q:"Quel imam a donné son nom à l'école majoritaire au Sénégal ?",o:["Abū Ḥanīfa","Mālik ibn Anas","al-Shāfiʿī","Aḥmad ibn Ḥanbal"],a:1,e:"Mālik ibn Anas (m. 795), imam de Médine, auteur d'al-Muwaṭṭaʾ."},
  {th:"Bases",q:"Que signifie le mot « islam » ?",o:["Conquête","Soumission / remise de soi à Dieu","Prière","Livre"],a:1,e:"Le mot vient de la racine s-l-m, qui exprime la remise de soi, la paix et l'intégrité."},
  {th:"Bases",q:"Combien y a-t-il de piliers de l'islam ?",o:["3","4","5","6"],a:2,e:"Profession de foi, prière, aumône, jeûne du ramadan et pèlerinage. Il y a par ailleurs six articles de foi."},
  {th:"Bases",q:"Combien de prières quotidiennes sont obligatoires ?",o:["3","5","7","1"],a:1,e:"Fajr, Ẓuhr, ʿAṣr, Maghrib et ʿIshāʾ."},
@@ -621,6 +955,11 @@ var QUIZ=[
 ];
 
 var FICHES=[
+ {t:"Ablutions (école malikite)",l:["7 obligations : Intention, Visage, Bras, Tête, Pieds, Frotter, Continuité.","Phrase : « Ici Vous Baignez Tête et Pieds, Frottez Constamment ».","Sunan : mains au début, bouche, nez, oreilles, ordre, retour sur la tête.","Annule toujours : ce qui sort, ce qui endort, ce qui fait perdre la tête.","Grande ablution : Intention, Corps entier, Cheveux, Frotter, Continuité."]},
+ {t:"La prière",l:["2-4-4-3-4 = 17 rakʿa ; seul le Maghrib est impair.","Avant : Pur, Propre, Habillé, Qibla, à l'heure.","14 obligations malikites (al-Akhḍarī) : postures + calme + ordre.","Rukūʿ : « Subḥāna rabbiya l-ʿaẓīm » ; sujūd : « Subḥāna rabbiya l-aʿlā ».","Oubli (malikite) : il manque ? avant le salut ; j'ajoute ? après."]},
+ {t:"Les 5 statuts",l:["O-R-P-D-I : Obligatoire, Recommandé, Permis, Déconseillé, Interdit.","Farḍ / wājib : faute si omis.","Sunna / mandūb : récompense, pas de faute si omis.","Hanafites : le wājib est un cran sous le farḍ.","Pilier oublié = refaire ; sunna oubliée = prosternation de l'oubli."]},
+ {t:"Islam au Sénégal",l:["Tekrour : l'un des premiers royaumes convertis (XIe s.).","École malikite, diffusée par les Almoravides.","Mouridiyya : Cheikh Ahmadou Bamba, Touba, Magal.","Tijaniyya : El Hadji Malick Sy (Tivaouane, Gamou), Cheikh Ibrahima Niass (Kaolack).","Layènes : Seydina Limamou Laye, Yoff (1883)."]},
+
  {t:"Les fondements",l:["Islam = remise de soi à Dieu ; musulman = celui qui s'y remet.","Monothéisme strict (tawḥīd).","5 piliers : shahāda, ṣalāt, zakāt, ṣawm, ḥajj.","6 articles de foi : Dieu, anges, livres, prophètes, Jour dernier, décret.","Sources : Coran, Sunna (hadiths), consensus, analogie."]},
  {t:"Le Prophète",l:["Né v. 570 à La Mecque, mort en 632 à Médine.","610 : première révélation (grotte de Ḥirāʾ).","622 : Hégire, an 1 du calendrier.","630 : retour à La Mecque.","Homme et messager, « sceau des prophètes »."]},
  {t:"Le Coran",l:["114 sourates, 6 236 versets, 30 parties.","Classé surtout par longueur, pas par date.","86 sourates mecquoises, 28 médinoises (édition du Caire).","Unifié sous ʿUthmān vers 650.","Seul le texte arabe est le Coran ; les traductions en rendent le sens."]},
@@ -628,7 +967,7 @@ var FICHES=[
  {t:"Courants",l:["Sunnites ≈ 85-90 % ; 4 écoles juridiques.","Chiites ≈ 10-15 % ; rôle des imams descendants de ʿAlī.","Ibadites : surtout Oman.","Soufisme : dimension mystique, transversale.","Pas de clergé central dans le sunnisme."]},
  {t:"Calendrier et fêtes",l:["Calendrier lunaire de 354-355 jours, depuis 622.","Ramadan : 9e mois, jeûne.","ʿĪd al-Fiṭr : fin du ramadan.","ʿĪd al-Aḍḥā (Tabaski) : 10 dhū l-ḥijja.","Vendredi : grande prière collective."]}
 ];
-var FLASH=[["Shahāda","Profession de foi"],["Ṣalāt","Prière rituelle"],["Zakāt","Aumône obligatoire"],["Ṣawm","Jeûne"],["Ḥajj","Pèlerinage à La Mecque"],["Hégire","Émigration à Médine, 622"],["Qibla","Direction de la prière"],["Tawḥīd","Unicité de Dieu"],["Sourate","Chapitre du Coran"],["Āya","Verset (et « signe »)"],["Hadith","Parole ou acte rapporté du Prophète"],["Oumma","Communauté des croyants"]];
+var FLASH=[["Shahāda","Profession de foi"],["Ṣalāt","Prière rituelle"],["Zakāt","Aumône obligatoire"],["Ṣawm","Jeûne"],["Ḥajj","Pèlerinage à La Mecque"],["Hégire","Émigration à Médine, 622"],["Qibla","Direction de la prière"],["Tawḥīd","Unicité de Dieu"],["Sourate","Chapitre du Coran"],["Āya","Verset (et « signe »)"],["Hadith","Parole ou acte rapporté du Prophète"],["Oumma","Communauté des croyants"],["Dalk","Frotter en lavant (obligatoire chez les malikites)"],["Ghusl","Grande ablution : tout le corps"],["Tayammum","Ablution sèche, avec de la terre"],["Rakʿa","Unité de prière"],["Sujūd as-sahw","Prosternations de l'oubli"],["Al-Muʿawwidhatān","Sourates 113 et 114, de protection"],["Hudhud","La huppe de Sulaymān"],["Asbāb al-nuzūl","Contextes de révélation"]];
 
 var FAITS=[
  {t:"Une majorité non arabe",x:"Moins de 20 % des musulmans du monde sont arabes. Environ 6 sur 10 vivent dans la région Asie-Pacifique.",s:"Pew Research Center, The Future of the Global Muslim Population (2011)"},
@@ -693,7 +1032,7 @@ renderL();
 var QZ={theme:"",list:[],i:0,score:0,answered:false};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function quizStart(){
-  var themes=["Bases","Histoire","Coran","Pratique"];var best=store.get("best",null);
+  var themes=["Bases","Rites","Coran","Prophètes","Histoire","Pratique"];var best=store.get("best",null);
   $("#quizBox").innerHTML='<p class="lead">Choisissez un thème. Chaque réponse est corrigée et expliquée.</p><div class="grid g2" style="margin-top:16px"><button class="card link" style="text-align:left;font:inherit;cursor:pointer" data-t=""><h3>Quiz complet</h3><p class="muted small" style="margin:0">10 questions tirées au hasard parmi '+QUIZ.length+'</p></button>'+themes.map(function(t){var n=QUIZ.filter(function(q){return q.th===t}).length;return '<button class="card link" style="text-align:left;font:inherit;cursor:pointer;color:inherit" data-t="'+t+'"><h3>'+t+'</h3><p class="muted small" style="margin:0">'+n+' questions</p></button>'}).join("")+'</div>'+(best!==null?'<p class="small muted" style="margin-top:14px">Meilleur score au quiz complet : '+best+' / 10</p>':'');
   $$("#quizBox [data-t]").forEach(function(b){b.style.color="inherit";b.onclick=function(){QZ.theme=b.getAttribute("data-t");var pool=QZ.theme?QUIZ.filter(function(q){return q.th===QZ.theme}):QUIZ;QZ.list=shuffle(pool).slice(0,QZ.theme?pool.length:10);QZ.i=0;QZ.score=0;quizQ()}});
 }
@@ -749,6 +1088,260 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
+})();
+</script>
+<script>
+/* ===== Modules ajoutés en version 1.1 : rites, mémorisation, sourates expliquées, prophètes ===== */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- Rites : étapes ---------- */
+var WUDU=[
+ ["o","Formuler l'intention","Dans le cœur, au moment de commencer : se purifier pour la prière. Pas besoin de la prononcer."],
+ ["m","Dire « Bismillāh »","« Au nom de Dieu »."],
+ ["s","Laver les mains jusqu'aux poignets, 3 fois","En commençant par la droite, avant de les plonger dans le récipient."],
+ ["s","Rincer la bouche, 3 fois","Faire tourner l'eau dans la bouche puis la rejeter (<em>maḍmaḍa</em>)."],
+ ["s","Aspirer l'eau par le nez puis la rejeter, 3 fois","Aspirer avec la main droite (<em>istinshāq</em>), rejeter en s'aidant de la main gauche (<em>istinthār</em>)."],
+ ["o","Laver le visage, 3 fois","Du haut du front (naissance des cheveux) au bas du menton, et d'une oreille à l'autre. Frotter (<em>dalk</em>). La 1<sup>re</sup> fois est obligatoire, les 2<sup>e</sup> et 3<sup>e</sup> sont des mérites."],
+ ["o","Laver les bras jusqu'aux coudes compris, 3 fois","Le droit, puis le gauche, en frottant et en passant entre les doigts."],
+ ["o","Essuyer toute la tête","Les mains mouillées, de l'avant vers la nuque. Revenir ensuite vers l'avant est une sunna (<em>radd al-masḥ</em>)."],
+ ["s","Essuyer les oreilles","Intérieur et extérieur, avec une eau nouvelle."],
+ ["o","Laver les pieds jusqu'aux chevilles comprises, 3 fois","Le droit, puis le gauche, en frottant et en passant entre les orteils."],
+ ["m","Dire l'attestation de foi","« Ashhadu an lā ilāha illā Llāh… » Rapporté par Muslim (n° 234)."]
+];
+var GHUSL=[
+ ["o","Formuler l'intention","Se purifier de l'état d'impureté majeure."],
+ ["s","Laver les mains 3 fois",""],
+ ["m","Laver les parties intimes","Et enlever toute souillure."],
+ ["m","Faire une ablution complète","Comme pour la prière ; on peut laver les pieds à la fin."],
+ ["o","Faire pénétrer l'eau dans les cheveux","Passer les doigts mouillés jusqu'à la racine, puis verser l'eau 3 fois sur la tête."],
+ ["o","Laver tout le corps en frottant","Commencer par le côté droit, puis le gauche. Ne laisser aucune partie sèche : nombril, aisselles, derrière les oreilles, entre les orteils."],
+ ["o","Sans longue interruption","La continuité est obligatoire chez les malikites."]
+];
+var TAYAMMUM=[
+ ["o","Formuler l'intention","Permettre la prière par la terre, faute d'eau."],
+ ["o","Frapper une terre pure","Avec les deux paumes : sable, terre, pierre (selon les écoles)."],
+ ["o","Essuyer le visage","Avec les deux mains, sur tout le visage."],
+ ["o","Essuyer les mains","La main droite avec la gauche, puis l'inverse, jusqu'aux poignets."],
+ ["s","Frapper une seconde fois et essuyer jusqu'aux coudes","Sunna chez les malikites, obligatoire chez les hanafites et chaféites."]
+];
+var FARD_SALAT=["L'intention de la prière précise","Le « Allāhu akbar » d'ouverture (<em>takbīrat al-iḥrām</em>)","Être debout pour ce takbīr","Réciter la Fātiḥa","Être debout pour la Fātiḥa","L'inclinaison (<em>rukūʿ</em>)","Se relever de l'inclinaison","La prosternation (<em>sujūd</em>)","Se relever de la prosternation","Le salut final (<em>as-salāmu ʿalaykum</em>)","Être assis pour le salut","Se redresser complètement (<em>iʿtidāl</em>)","Le calme dans chaque position (<em>ṭumaʾnīna</em>)","Respecter l'ordre des gestes"];
+var SALAT=[
+ ["o","Intention et takbīr d'ouverture","Debout face à la qibla, lever les mains et dire <strong>« Allāhu akbar »</strong> (Dieu est le plus grand)."],
+ ["o","Réciter la Fātiḥa","Puis « Āmīn »."],
+ ["s","Réciter une autre sourate","Par exemple al-Ikhlāṣ, dans les deux premières rakʿa."],
+ ["o","S'incliner (<em>rukūʿ</em>)","« Allāhu akbar », mains sur les genoux, dos droit. On dit : <strong>« Subḥāna rabbiya l-ʿaẓīm »</strong> (Gloire à mon Seigneur l'Immense)."],
+ ["o","Se relever","En disant <strong>« Samiʿa Llāhu liman ḥamidah »</strong> (Dieu entend celui qui Le loue), puis « Rabbanā wa laka l-ḥamd »."],
+ ["o","Se prosterner","« Allāhu akbar ». Front, nez, mains, genoux et orteils au sol. On dit : <strong>« Subḥāna rabbiya l-aʿlā »</strong> (Gloire à mon Seigneur le Très-Haut)."],
+ ["o","S'asseoir entre les deux prosternations","Calmement. On peut demander pardon : « Rabbi ghfir lī »."],
+ ["o","Seconde prosternation","Comme la première. La 1<sup>re</sup> rakʿa est terminée."],
+ ["o","Se relever pour la 2e rakʿa","« Allāhu akbar », puis Fātiḥa, sourate, inclinaison, deux prosternations."],
+ ["s","S'asseoir et réciter le tashahhud","Formule de salutation et d'attestation de foi (<em>at-taḥiyyātu li-Llāh…</em>). Le texte enseigné varie un peu selon les écoles ; les malikites retiennent celui de ʿUmar."],
+ ["m","Prier sur le Prophète","La « prière abrahamique » (<em>Allāhumma ṣalli ʿalā Muḥammad…</em>), puis une invocation."],
+ ["o","Saluer","<strong>« As-salāmu ʿalaykum »</strong> en tournant la tête à droite (une fois chez les malikites ; à droite puis à gauche dans les autres écoles)."]
+];
+var TAG={o:"Obligatoire",s:"Sunna",m:"Mérite"};
+function steps(id,list){var el=$(id);if(!el)return;el.innerHTML=list.map(function(s){return '<li><div class="row" style="justify-content:space-between;gap:8px"><strong>'+s[1]+'</strong><span class="tag '+s[0]+'">'+TAG[s[0]]+'</span></div>'+(s[2]?'<p class="small" style="margin:4px 0 0">'+s[2]+'</p>':'')+'</li>'}).join("")}
+steps("#wuduSteps",WUDU);steps("#ghuslSteps",GHUSL);steps("#tayammumSteps",TAYAMMUM);steps("#salatSteps",SALAT);
+$("#salatFard").innerHTML=FARD_SALAT.map(function(f,i){return '<div class="card small"><span class="num">'+(i+1)+'</span><div>'+f+'</div></div>'}).join("");
+var rTab=store.get("ritesTab","statuts");
+function showRites(k){$$("#ritesSeg [data-r]").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-r")===k))});$$(".rpanel").forEach(function(p){p.hidden=p.getAttribute("data-rp")!==k});store.set("ritesTab",k)}
+$("#ritesSeg").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b)showRites(b.getAttribute("data-r"))});
+showRites($("#ritesSeg [data-r='"+rTab+"']")?rTab:"statuts");
+
+/* ---------- Sourates : texte, translittération, traduction, explication ---------- */
+var S=[
+ {n:1,name:"Al-Fātiḥa",fr:"L'Ouverture",per:"Mecquoise",
+  ar:["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَٰنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"],
+  tr:["Bismi Llāhi r-Raḥmāni r-Raḥīm","Al-ḥamdu li-Llāhi rabbi l-ʿālamīn","Ar-Raḥmāni r-Raḥīm","Māliki yawmi d-dīn","Iyyāka naʿbudu wa iyyāka nastaʿīn","Ihdinā ṣ-ṣirāṭa l-mustaqīm","Ṣirāṭa lladhīna anʿamta ʿalayhim, ghayri l-maghḍūbi ʿalayhim wa la ḍ-ḍāllīn"],
+  fr2:["Au nom de Dieu, le Tout Miséricordieux, le Très Miséricordieux.","Louange à Dieu, Seigneur des mondes,","le Tout Miséricordieux, le Très Miséricordieux,","Maître du Jour de la Rétribution.","C'est Toi que nous adorons, et c'est Toi dont nous implorons le secours.","Guide-nous sur le droit chemin,","le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui ont encouru Ta colère, ni des égarés."],
+  ex:"Appelée « la Mère du Livre » (<em>Umm al-Kitāb</em>), elle résume le Coran : louange de Dieu (versets 1 à 4), engagement du croyant à n'adorer que Lui (verset 5), puis demande de guidée (versets 6 et 7). Elle est récitée dans chaque rakʿa : « Pas de prière pour qui ne récite pas la Fātiḥa » (al-Bukhārī n° 756 ; Muslim n° 394). La numérotation de Kūfa compte la basmala comme 1<sup>er</sup> verset ; d'autres lectures, dont celle de Warsh, la comptent à part et divisent autrement le dernier verset.",
+  ctx:"Sourate mecquoise, parmi les toutes premières révélées complètes. Un hadith la présente comme « les sept versets répétés » (<em>as-sabʿ al-mathānī</em>, Coran 15:87 ; al-Bukhārī n° 4474).",
+  src:"Ibn Kathīr, Tafsīr ; al-Bukhārī ; Muslim"},
+ {n:97,name:"Al-Qadr",fr:"La Destinée",per:"Mecquoise",
+  ar:["إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ","وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ","لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ","تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ","سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ"],
+  tr:["Innā anzalnāhu fī laylati l-qadr","Wa mā adrāka mā laylatu l-qadr","Laylatu l-qadri khayrun min alfi shahr","Tanazzalu l-malāʾikatu wa r-rūḥu fīhā bi-idhni rabbihim min kulli amr","Salāmun hiya ḥattā maṭlaʿi l-fajr"],
+  fr2:["Nous l'avons fait descendre pendant la Nuit du Destin.","Et qui te fera savoir ce qu'est la Nuit du Destin ?","La Nuit du Destin est meilleure que mille mois.","Durant celle-ci descendent les anges ainsi que l'Esprit, avec la permission de leur Seigneur, pour tout ordre.","Elle est paix, jusqu'à l'apparition de l'aube."],
+  ex:"« Nous l'avons fait descendre » : il s'agit du Coran. « Meilleure que mille mois » : une nuit d'adoration vaut plus que plus de 83 ans. « L'Esprit » désigne l'ange Gabriel selon la majorité des commentateurs. Cette nuit se situe pendant le ramadan (Coran 2:185), et le Prophète a recommandé de la chercher parmi les nuits impaires des dix dernières nuits (al-Bukhārī n° 2017).",
+  ctx:"Mecquoise selon la majorité, médinoise selon certains. Elle répond à la question de la valeur de cette nuit dans laquelle a commencé la révélation.",
+  src:"Ibn Kathīr ; al-Ṭabarī ; al-Bukhārī"},
+ {n:103,name:"Al-ʿAṣr",fr:"Le Temps",per:"Mecquoise",
+  ar:["وَالْعَصْرِ","إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"],
+  tr:["Wa l-ʿaṣr","Inna l-insāna lafī khusr","Illa lladhīna āmanū wa ʿamilu ṣ-ṣāliḥāti wa tawāṣaw bi-l-ḥaqqi wa tawāṣaw bi-ṣ-ṣabr"],
+  fr2:["Par le Temps !","L'homme est certes en perdition,","sauf ceux qui croient et accomplissent les bonnes œuvres, s'enjoignent mutuellement la vérité et s'enjoignent mutuellement l'endurance."],
+  ex:"Dieu jure par le temps qui passe : chaque instant perdu est une perte. Quatre conditions sauvent de cette perte : <strong>la foi, les bonnes actions, s'encourager à la vérité, s'encourager à la patience</strong>. L'imam al-Shāfiʿī aurait dit que si les gens méditaient seulement cette sourate, elle leur suffirait (rapporté par Ibn Kathīr).",
+  ctx:"Mecquoise. Les compagnons, selon un récit rapporté par al-Ṭabarānī, avaient l'habitude de se la réciter avant de se quitter.",
+  src:"Ibn Kathīr, Tafsīr"},
+ {n:105,name:"Al-Fīl",fr:"L'Éléphant",per:"Mecquoise",
+  ar:["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ","أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ","وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ","فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ"],
+  tr:["Alam tara kayfa faʿala rabbuka bi-aṣḥābi l-fīl","Alam yajʿal kaydahum fī taḍlīl","Wa arsala ʿalayhim ṭayran abābīl","Tarmīhim bi-ḥijāratin min sijjīl","Fa-jaʿalahum ka-ʿaṣfin maʾkūl"],
+  fr2:["N'as-tu pas vu comment ton Seigneur a agi envers les gens de l'Éléphant ?","N'a-t-Il pas rendu leur ruse vaine ?","Et Il envoya sur eux des oiseaux par volées,","qui leur lançaient des pierres d'argile cuite,","et Il les rendit semblables à une paille mâchée."],
+  ex:"Elle rappelle comment Dieu a protégé la Kaaba : l'armée venue la détruire, menée par un éléphant, fut anéantie par des oiseaux lançant des pierres. Message aux Mecquois : le Dieu qui a protégé votre sanctuaire mérite d'être adoré.",
+  ctx:"Selon la tradition, Abraha, gouverneur chrétien du Yémen pour le royaume d'Aksoum, marcha sur La Mecque avec des éléphants, l'année de la naissance du Prophète, appelée pour cela « l'année de l'Éléphant » (vers 570). Les historiens datent plutôt cette expédition un peu plus tôt.",
+  src:"Ibn Hishām, Sīra ; Ibn Kathīr"},
+ {n:106,name:"Quraysh",fr:"Quraysh",per:"Mecquoise",
+  ar:["لِإِيلَافِ قُرَيْشٍ","إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ","فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ","الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ"],
+  tr:["Li-īlāfi Quraysh","Īlāfihim riḥlata sh-shitāʾi wa ṣ-ṣayf","Fa-l-yaʿbudū rabba hādha l-bayt","Alladhī aṭʿamahum min jūʿin wa āmanahum min khawf"],
+  fr2:["À cause du pacte des Quraysh,","leur pacte pour les voyages d'hiver et d'été,","qu'ils adorent donc le Seigneur de cette Maison,","qui les a nourris contre la faim et rassurés contre la peur."],
+  ex:"Elle fait suite à la sourate de l'Éléphant. Les Quraysh, tribu du Prophète, vivaient du commerce grâce à deux grandes caravanes : vers le Yémen en hiver, vers la Syrie en été. Leur sécurité venait du prestige de la Kaaba. Dieu leur demande d'en remercier le Seigneur de « cette Maison ».",
+  ctx:"Mecquoise. Certains compagnons la récitaient avec al-Fīl comme une suite.",
+  src:"Ibn Kathīr ; al-Ṭabarī"},
+ {n:107,name:"Al-Māʿūn",fr:"L'Ustensile",per:"Mecquoise",
+  ar:["أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ","فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ","وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ","فَوَيْلٌ لِّلْمُصَلِّينَ","الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ","الَّذِينَ هُمْ يُرَاءُونَ","وَيَمْنَعُونَ الْمَاعُونَ"],
+  tr:["Araʾayta lladhī yukadhdhibu bi-d-dīn","Fa-dhālika lladhī yaduʿʿu l-yatīm","Wa lā yaḥuḍḍu ʿalā ṭaʿāmi l-miskīn","Fa-waylun li-l-muṣallīn","Alladhīna hum ʿan ṣalātihim sāhūn","Alladhīna hum yurāʾūn","Wa yamnaʿūna l-māʿūn"],
+  fr2:["Vois-tu celui qui traite de mensonge la Rétribution ?","C'est lui qui repousse l'orphelin,","et qui n'encourage pas à nourrir le pauvre.","Malheur donc à ceux qui prient,","tout en étant négligents de leur prière,","qui font montre de leurs œuvres,","et refusent l'ustensile (la moindre aide)."],
+  ex:"Elle lie la foi et le comportement : nier le Jugement se voit dans la dureté envers l'orphelin et le pauvre. Elle critique aussi une prière faite pour être vu, ou négligée. <em>Al-māʿūn</em> désigne les petits objets qu'on se prête entre voisins (seau, marmite) : refuser même cela montre un cœur fermé.",
+  ctx:"Mecquoise selon la majorité ; certains savants pensent que les versets 4 à 7 sont médinois, car ils visent des hypocrites.",
+  src:"Ibn Kathīr ; al-Qurṭubī"},
+ {n:108,name:"Al-Kawthar",fr:"L'Abondance",per:"Mecquoise",
+  ar:["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَانْحَرْ","إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"],
+  tr:["Innā aʿṭaynāka l-kawthar","Fa-ṣalli li-rabbika wa nḥar","Inna shāniʾaka huwa l-abtar"],
+  fr2:["Nous t'avons certes accordé l'Abondance (al-Kawthar).","Prie donc ton Seigneur et sacrifie.","C'est celui qui te hait qui sera sans postérité."],
+  ex:"La plus courte sourate du Coran. <em>Al-Kawthar</em> signifie un bien abondant ; le Prophète l'a décrit comme un fleuve du Paradis (Muslim n° 400). En retour : la prière et le sacrifice, pour Dieu seul.",
+  ctx:"Selon les commentateurs, après la mort des fils du Prophète, un notable mecquois, al-ʿĀṣ ibn Wāʾil, le traita de <em>abtar</em> (« sans descendance mâle », donc sans avenir). La sourate répond que c'est l'ennemi du Prophète dont le souvenir sera coupé.",
+  src:"Ibn Kathīr ; al-Wāḥidī, Asbāb al-nuzūl ; Muslim"},
+ {n:109,name:"Al-Kāfirūn",fr:"Les Infidèles",per:"Mecquoise",
+  ar:["قُلْ يَا أَيُّهَا الْكَافِرُونَ","لَا أَعْبُدُ مَا تَعْبُدُونَ","وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ","وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ","وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ","لَكُمْ دِينُكُمْ وَلِيَ دِينِ"],
+  tr:["Qul yā ayyuha l-kāfirūn","Lā aʿbudu mā taʿbudūn","Wa lā antum ʿābidūna mā aʿbud","Wa lā ana ʿābidun mā ʿabadtum","Wa lā antum ʿābidūna mā aʿbud","Lakum dīnukum wa liya dīn"],
+  fr2:["Dis : « Ô vous les infidèles !","Je n'adore pas ce que vous adorez,","et vous n'adorez pas ce que j'adore.","Je ne suis pas adorateur de ce que vous avez adoré,","et vous n'êtes pas adorateurs de ce que j'adore.","À vous votre religion, et à moi ma religion. »"],
+  ex:"Une déclaration nette : pas de mélange dans l'adoration. La répétition renforce le refus, pour le présent et l'avenir. Le dernier verset affirme la séparation des cultes, sans contrainte.",
+  ctx:"Des notables de Quraysh proposèrent au Prophète un compromis : adorer leurs divinités une année, et eux adoreraient son Dieu l'année suivante. La sourate est la réponse.",
+  src:"Ibn Isḥāq ; al-Ṭabarī ; Ibn Kathīr"},
+ {n:110,name:"An-Naṣr",fr:"Le Secours",per:"Médinoise",
+  ar:["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ","وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا","فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا"],
+  tr:["Idhā jāʾa naṣru Llāhi wa l-fatḥ","Wa raʾayta n-nāsa yadkhulūna fī dīni Llāhi afwājā","Fa-sabbiḥ bi-ḥamdi rabbika wa staghfirh, innahu kāna tawwābā"],
+  fr2:["Lorsque viennent le secours de Dieu et la victoire,","et que tu vois les gens entrer en foule dans la religion de Dieu,","alors célèbre la louange de ton Seigneur et implore Son pardon. Il est certes Celui qui accueille le repentir."],
+  ex:"« La victoire » (<em>al-fatḥ</em>) désigne l'ouverture de La Mecque en 630. Face au succès, le croyant ne s'enorgueillit pas : il loue Dieu et demande pardon.",
+  ctx:"Parmi les dernières sourates révélées. Ibn ʿAbbās y a lu l'annonce de la fin prochaine de la mission du Prophète, et ʿUmar l'a approuvé (al-Bukhārī n° 4970).",
+  src:"al-Bukhārī ; Ibn Kathīr"},
+ {n:111,name:"Al-Masad",fr:"Les Fibres",per:"Mecquoise",
+  ar:["تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ","مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ","سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ","وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ","فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ"],
+  tr:["Tabbat yadā abī lahabin wa tabb","Mā aghnā ʿanhu māluhu wa mā kasab","Sa-yaṣlā nāran dhāta lahab","Wa mraʾatuhu ḥammālata l-ḥaṭab","Fī jīdihā ḥablun min masad"],
+  fr2:["Que périssent les deux mains d'Abū Lahab, et qu'il périsse lui-même !","Ni sa fortune ni ce qu'il a acquis ne lui serviront.","Il sera brûlé dans un feu plein de flammes,","ainsi que sa femme, la porteuse de bois,","à son cou une corde de fibres."],
+  ex:"Abū Lahab était l'oncle du Prophète et l'un de ses pires adversaires. Ni la parenté ni la richesse ne sauvent sans la foi. Sa femme, Umm Jamīl, est appelée « porteuse de bois » : selon les commentateurs, elle répandait des épines sur le chemin du Prophète, ou attisait la discorde.",
+  ctx:"Le Prophète monta sur la colline d'al-Ṣafā et appela les clans de Quraysh pour leur annoncer son message. Abū Lahab lui répondit : « Que tu périsses ! C'est pour cela que tu nous as réunis ? » La sourate fut révélée en réponse (al-Bukhārī n° 4971).",
+  src:"al-Bukhārī ; Ibn Kathīr"},
+ {n:112,name:"Al-Ikhlāṣ",fr:"Le Monothéisme pur",per:"Mecquoise",
+  ar:["قُلْ هُوَ اللَّهُ أَحَدٌ","اللَّهُ الصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"],
+  tr:["Qul huwa Llāhu aḥad","Allāhu ṣ-ṣamad","Lam yalid wa lam yūlad","Wa lam yakun lahu kufuwan aḥad"],
+  fr2:["Dis : « Il est Dieu, Unique.","Dieu, l'Absolu (Celui dont tout dépend).","Il n'a pas engendré et n'a pas été engendré.","Et nul n'est égal à Lui. »"],
+  ex:"Le résumé de la doctrine de l'unicité (<em>tawḥīd</em>) : Dieu est un, tout dépend de Lui, Il n'a ni enfant ni parent, rien ne Lui ressemble. Le Prophète a dit qu'elle équivaut à un tiers du Coran (al-Bukhārī n° 5013).",
+  ctx:"Selon un récit rapporté par al-Tirmidhī (n° 3364), les polythéistes demandèrent au Prophète : « Décris-nous la généalogie de ton Seigneur. » La sourate est la réponse.",
+  src:"al-Bukhārī ; al-Tirmidhī ; Ibn Kathīr"},
+ {n:113,name:"Al-Falaq",fr:"L'Aube naissante",per:"Mecquoise",
+  ar:["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"],
+  tr:["Qul aʿūdhu bi-rabbi l-falaq","Min sharri mā khalaq","Wa min sharri ghāsiqin idhā waqab","Wa min sharri n-naffāthāti fi l-ʿuqad","Wa min sharri ḥāsidin idhā ḥasad"],
+  fr2:["Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,","contre le mal de ce qu'Il a créé,","contre le mal de l'obscurité quand elle s'étend,","contre le mal de celles qui soufflent sur les nœuds,","et contre le mal de l'envieux quand il envie. »"],
+  ex:"Avec an-Nās, elle forme les « deux sourates protectrices » (<em>al-muʿawwidhatān</em>). On y demande protection contre les maux extérieurs : la nuit, la sorcellerie (souffler sur des nœuds) et l'envie. Le Prophète les récitait avec al-Ikhlāṣ avant de dormir, en soufflant dans ses mains puis en les passant sur son corps (al-Bukhārī n° 5017).",
+  ctx:"Mecquoise selon beaucoup, médinoise selon d'autres. Plusieurs commentateurs les relient à l'épisode où le Prophète fut atteint par un sortilège à Médine (al-Bukhārī n° 5763), lien que d'autres discutent.",
+  src:"al-Bukhārī ; Ibn Kathīr ; al-Wāḥidī"},
+ {n:114,name:"An-Nās",fr:"Les Hommes",per:"Mecquoise",
+  ar:["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","إِلَٰهِ النَّاسِ","مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"],
+  tr:["Qul aʿūdhu bi-rabbi n-nās","Maliki n-nās","Ilāhi n-nās","Min sharri l-waswāsi l-khannās","Alladhī yuwaswisu fī ṣudūri n-nās","Mina l-jinnati wa n-nās"],
+  fr2:["Dis : « Je cherche protection auprès du Seigneur des hommes,","le Roi des hommes,","le Dieu des hommes,","contre le mal du tentateur furtif,","qui souffle le mal dans les poitrines des hommes,","qu'il soit djinn ou humain. »"],
+  ex:"La dernière sourate du Coran. Trois noms de Dieu (Seigneur, Roi, Dieu) pour une seule demande : être protégé du mal intérieur, les mauvaises suggestions (<em>waswās</em>) qui se retirent (<em>khannās</em>) quand on se souvient de Dieu.",
+  ctx:"Même contexte que al-Falaq, révélée avec elle.",
+  src:"Ibn Kathīr ; al-Bukhārī"}
+];
+window.SOURATES_TEXTE=S;
+
+/* Sourates expliquées (onglet Coran) */
+var tf=store.get("tafsir",1);if(!S.some(function(s){return s.n===tf}))tf=1;
+function renderTafsir(){
+  $("#tafsirSeg").innerHTML=S.map(function(s){return '<button type="button" data-n="'+s.n+'" aria-selected="'+(s.n===tf)+'">'+s.n+'. '+esc(s.name)+'</button>'}).join("");
+  var s=S.filter(function(x){return x.n===tf})[0];
+  $("#tafsirView").innerHTML='<div class="row" style="justify-content:space-between"><div><div class="kicker">Sourate '+s.n+' · '+s.per+' · '+s.ar.length+' versets</div><h2 style="margin:0">'+esc(s.name)+' <span class="muted" style="font-size:.7em">« '+esc(s.fr)+' »</span></h2></div></div>'+
+   '<div class="verses">'+s.ar.map(function(a,i){return '<div class="vrow"><div class="vnum">'+(i+1)+'</div><div style="min-width:0"><p class="ar">'+a+'</p><p class="translit">'+esc(s.tr[i])+'</p><p class="small" style="margin:0">'+esc(s.fr2[i])+'</p></div></div>'}).join("")+'</div>'+
+   '<div class="grid g2" style="margin-top:14px"><div class="explain" style="margin:0"><strong>Explication</strong><p class="small" style="margin:4px 0 0">'+s.ex+'</p></div><div class="explain gold" style="margin:0"><strong>Contexte de révélation</strong><p class="small" style="margin:4px 0 0">'+s.ctx+'</p></div></div>'+
+   '<p class="small muted" style="margin-top:10px">Sources : '+esc(s.src)+'. Traduction du sens.</p>';
+}
+$("#tafsirSeg").addEventListener("click",function(e){var b=e.target.closest("[data-n]");if(!b)return;tf=+b.getAttribute("data-n");store.set("tafsir",tf);renderTafsir()});
+renderTafsir();
+
+/* ---------- Mémorisation ---------- */
+var TIPS=[
+ ["Écouter avant de lire","Écoutez plusieurs fois un récitateur (par exemple al-Ḥuṣarī, réputé pour sa diction lente et claire) avant d'apprendre. L'oreille retient la mélodie et la prononciation."],
+ ["Petits morceaux","Découpez : un verset, ou même une moitié de verset. Ne passez au suivant que quand le précédent est sûr."],
+ ["La règle des répétitions","Lisez le passage 20 fois en regardant, puis récitez-le 20 fois sans regarder. C'est la méthode dite « tikrār », très utilisée."],
+ ["Enchaîner les versets","Après chaque nouveau verset, récitez-le avec le précédent. C'est la jonction qui se perd le plus vite."],
+ ["Toujours le même mushaf","Utilisez la même édition : la mémoire visuelle retient l'emplacement des versets sur la page."],
+ ["Commencer par la fin","Le dernier « juzʾ » (ʿAmma, sourates 78 à 114) contient les sourates les plus courtes. On l'apprend en partant de an-Nās."],
+ ["Réciter dans la prière","Utilisez les sourates apprises dans vos prières : c'est une révision quotidienne naturelle."],
+ ["Comprendre le sens","Lisez la traduction et l'explication. Un texte compris se retient mieux, et les versets s'enchaînent logiquement."],
+ ["Les meilleurs moments","Après la prière de l'aube, l'esprit est reposé. Révisez aussi avant de dormir : le sommeil consolide la mémoire."],
+ ["Réciter à quelqu'un","Faites vérifier par un maître ou un ami. Il entend les erreurs que vous ne voyez plus. Dans les daaras, c'est l'étape obligatoire avant d'effacer la tablette."]
+];
+$("#memoTips").innerHTML=TIPS.map(function(t,i){return '<div class="card"><span class="num">'+(i+1)+'</span><h3>'+esc(t[0])+'</h3><p class="small" style="margin:0">'+esc(t[1])+'</p></div>'}).join("");
+
+var counts=store.get("recitations",{});if(typeof counts!=="object"||!counts)counts={};
+var trOrder=S.slice().sort(function(a,b){return b.n-a.n});
+$("#trSurah").innerHTML=trOrder.map(function(s){return '<option value="'+s.n+'">'+s.n+'. '+esc(s.name)+' ('+s.ar.length+' v.)</option>'}).join("");
+$("#trSurah").value=String(store.get("trSurah",114));
+var seed=1;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+var suiteIdx=0,revealed=false;
+function cur(){return S.filter(function(s){return s.n===+$("#trSurah").value})[0]||S[S.length-1]}
+function renderTrainer(){
+  var s=cur(),mode=$("#trMode").value,tl=$("#trTranslit").checked,lvl=+$("#trLevel").value/100;
+  $("#trLevelWrap").hidden=mode!=="masque";$("#trLevelVal").textContent=$("#trLevel").value+" %";
+  var h="";seed=suiteSeed;
+  if(mode==="suite"){
+    if(s.ar.length<2){h='<p class="muted">Choisissez une sourate d\'au moins 2 versets.</p>'}
+    else{var i=suiteIdx%(s.ar.length-1);
+      h='<p class="small muted">Voici le verset '+(i+1)+'. Récitez le verset suivant, puis vérifiez.</p><p class="ar">'+s.ar[i]+'</p>'+(tl?'<p class="translit">'+esc(s.tr[i])+'</p>':'')+
+        '<div class="hiddenbox'+(revealed?' open':'')+'"><div class="small muted">Verset '+(i+2)+'</div><p class="ar">'+s.ar[i+1]+'</p>'+(tl?'<p class="translit">'+esc(s.tr[i+1])+'</p>':'')+'<p class="small">'+esc(s.fr2[i+1])+'</p></div>'+
+        (revealed?'':'<button class="btn ghost" type="button" id="trCheck" style="margin-top:8px">Vérifier</button>')}
+  } else {
+    h='<div class="verses">'+s.ar.map(function(a,i){
+      var words=a.split(" "),tw=s.tr[i].split(" ");
+      var arH,trH;
+      if(mode==="lire"||revealed){arH=a;trH=esc(s.tr[i])}
+      else if(mode==="premier"){arH=words[0]+' <span class="blank">…</span>';trH=esc(tw[0])+' …'}
+      else{var mask=words.map(function(){return rnd()<lvl});arH=words.map(function(w,k){return mask[k]?'<button type="button" class="blank w" data-w="'+esc(w)+'">'+'⋯'+'</button>':w}).join(" ");trH=esc(s.tr[i])}
+      return '<div class="vrow"><div class="vnum">'+(i+1)+'</div><div style="min-width:0"><p class="ar">'+arH+'</p>'+(tl&&(mode!=="masque"||revealed)?'<p class="translit">'+trH+'</p>':'')+(mode==="lire"?'<p class="small" style="margin:0">'+esc(s.fr2[i])+'</p>':'')+'</div></div>'}).join("")+'</div>';
+    if(mode==="masque"&&!revealed)h='<p class="small muted">Récitez la sourate ; touchez un mot masqué pour le découvrir.</p>'+h;
+  }
+  $("#trBody").innerHTML=h;
+  var c=counts[s.n]||0;$("#trCountVal").textContent=c?("Récitée "+c+" fois"):"";
+  var ck=$("#trCheck");if(ck)ck.onclick=function(){revealed=true;renderTrainer()};
+}
+var suiteSeed=7;
+$("#trBody").addEventListener("click",function(e){var b=e.target.closest(".w");if(b){b.outerHTML='<span class="found">'+b.getAttribute("data-w")+'</span>'}});
+["trSurah","trMode","trTranslit","trLevel"].forEach(function(id){$("#"+id).addEventListener(id==="trLevel"?"input":"change",function(){revealed=false;suiteIdx=0;if(id==="trSurah")store.set("trSurah",+$("#trSurah").value);renderTrainer()})});
+$("#trReveal").onclick=function(){revealed=true;renderTrainer()};
+$("#trShuffle").onclick=function(){revealed=false;suiteSeed=Math.floor(Math.random()*200000)+1;suiteIdx=Math.floor(Math.random()*50);renderTrainer()};
+$("#trCount").onclick=function(){var n=cur().n;counts[n]=(counts[n]||0)+1;store.set("recitations",counts);renderTrainer()};
+renderTrainer();
+
+/* ---------- Prophètes ---------- */
+var PR=[
+ {n:"Adam",ar:"آدم",t:"Le premier homme",s:"Dieu crée Adam d'argile, lui insuffle l'esprit et lui enseigne « les noms de toutes choses ». Il ordonne aux anges de se prosterner devant lui ; Iblīs (Satan) refuse par orgueil : « Je suis meilleur que lui, Tu m'as créé de feu » (7:12). Adam et son épouse (Ḥawwāʾ, Ève, selon la tradition) mangent de l'arbre interdit, se repentent, et Dieu leur pardonne.",a:["Le Coran ne fait pas porter la faute à la seule femme : les deux sont tentés, les deux se repentent (7:20-23).","Les paroles de repentir qu'Adam reçoit de Dieu : « Seigneur, nous nous sommes fait du tort à nous-mêmes… » (7:23)."],r:"2:30-38 ; 7:11-27 ; 20:115-123",l:"Le repentir efface la faute ; l'orgueil est la source du premier refus."},
+ {n:"Nūḥ",fr:"Noé",ar:"نوح",t:"L'arche",s:"Noé appelle son peuple à adorer Dieu seul pendant « mille ans moins cinquante » (29:14). Peu le suivent. Sur ordre divin, il construit une arche, sous les moqueries. Le déluge emporte les négateurs ; l'arche se pose sur le mont Jūdī (11:44).",a:["Son propre fils refuse de monter dans l'arche : « Je vais me réfugier sur une montagne. » Noé implore Dieu pour lui ; Dieu lui répond qu'il n'est pas de sa famille, car ses œuvres ne sont pas bonnes (11:42-46).","Une sourate entière porte son nom (71)."],r:"11:25-49 ; 23:23-30 ; 71",l:"La patience dans l'appel, et la foi compte plus que la parenté."},
+ {n:"Hūd",ar:"هود",t:"Le peuple de ʿĀd",s:"Envoyé au peuple de ʿĀd, puissant et bâtisseur, qui se croyait invincible : « Qui est plus fort que nous ? » (41:15). Ils le rejettent et sont détruits par un vent glacial et violent pendant sept nuits et huit jours.",a:["La ville d'Iram « aux colonnes » est associée à ce peuple (89:6-8)."],r:"7:65-72 ; 11:50-60 ; 46:21-26",l:"La puissance matérielle ne protège pas de l'orgueil."},
+ {n:"Ṣāliḥ",ar:"صالح",t:"La chamelle de Dieu",s:"Envoyé au peuple de Thamūd, qui taillait ses maisons dans la roche. Ils demandent un miracle : une chamelle sort du rocher. Ṣāliḥ leur demande de partager l'eau avec elle, un jour sur deux, et de ne pas lui faire de mal. Ils la tuent, et un cri les anéantit.",a:["Les tombeaux nabatéens de Madāʾin Ṣāliḥ (Al-Ḥijr, Arabie saoudite), inscrits à l'UNESCO, sont associés par la tradition à ce peuple.","Le Prophète, passant par ces lieux, demanda à ses compagnons de ne pas utiliser leur eau (al-Bukhārī)."],r:"7:73-79 ; 11:61-68 ; 91:11-15",l:"Respecter un signe de Dieu et le droit d'autrui, même d'un animal."},
+ {n:"Ibrāhīm",fr:"Abraham",ar:"إبراهيم",t:"L'ami de Dieu",s:"Jeune, il cherche Dieu en observant l'étoile, la lune puis le soleil, qui disparaissent tous : « Je n'aime pas ceux qui disparaissent » (6:76-79). Il brise les idoles de son peuple et est jeté dans un brasier, que Dieu rend « fraîcheur et paix » (21:69). Avec son fils Ismāʿīl, il élève les fondations de la Kaaba (2:127).",a:["Il brise toutes les idoles sauf la plus grande, et pose la hache sur elle. Quand on l'accuse : « Demandez-le-leur, si elles parlent ! » (21:58-67).","L'épreuve du sacrifice de son fils, remplacé par un bélier (37:102-107), est commémorée à l'ʿĪd al-Aḍḥā (Tabaski).","Hājar, mère d'Ismāʿīl, court sept fois entre al-Ṣafā et al-Marwa pour trouver de l'eau : c'est l'origine du <em>saʿy</em> du pèlerinage et du puits de Zamzam (al-Bukhārī n° 3364)."],r:"2:124-136 ; 6:74-83 ; 21:51-73 ; 37:83-113",l:"Raisonner, avoir le courage de ses convictions et confiance totale en Dieu."},
+ {n:"Yūsuf",fr:"Joseph",ar:"يوسف",t:"« La plus belle des histoires »",s:"Enfant, il rêve que onze astres, le soleil et la lune se prosternent devant lui. Jaloux, ses frères le jettent dans un puits. Vendu en Égypte, il résiste à la femme du ministre (al-ʿAzīz), est emprisonné injustement, interprète les rêves du roi (sept vaches grasses et sept maigres) et devient intendant des réserves. Il retrouve ses frères et leur pardonne.",a:["Les frères ramènent sa chemise tachée d'un faux sang ; plus tard, c'est une autre chemise de Yūsuf, posée sur le visage de Yaʿqūb devenu aveugle de chagrin, qui lui rend la vue (12:18 ; 12:93-96).","Sa réponse à ses frères : « Pas de reproche contre vous aujourd'hui » (12:92). Selon la Sīra, le Prophète reprit ces mots en entrant à La Mecque en 630."],r:"Sourate 12 entière",l:"Patience, chasteté, pardon : la fin est belle pour ceux qui craignent Dieu."},
+ {n:"Mūsā",fr:"Moïse",ar:"موسى",t:"Le prophète le plus cité",s:"Pour le sauver de Pharaon, sa mère le confie au Nil dans un coffret ; il est recueilli au palais. Adulte, il fuit à Madyan, puis Dieu lui parle près du buisson ardent. Il affronte Pharaon avec son bâton qui devient serpent et sa main qui devient blanche. La mer s'ouvre pour les Israélites. Dieu lui révèle la Torah.",a:["Bébé, il refuse toutes les nourrices : sa sœur propose leur propre mère, et il lui est rendu (28:7-13).","Il bégayait et demanda que son frère Hārūn (Aaron) l'aide à parler (20:25-32).","Sa rencontre avec al-Khaḍir, un sage qui fait des actes étranges (percer un bateau, redresser un mur) dont le sens n'apparaît qu'à la fin : une leçon d'humilité sur le savoir (18:60-82)."],r:"20:9-98 ; 26:10-68 ; 28:3-46 ; 18:60-82",l:"Dieu soutient les opprimés ; et au-dessus de tout savant il y a plus savant."},
+ {n:"Dāwūd",fr:"David",ar:"داود",t:"Le roi et les Psaumes",s:"Jeune, il tue le géant Jālūt (Goliath) (2:251). Devenu roi et prophète, il reçoit le Zabūr (les Psaumes). Les montagnes et les oiseaux glorifient Dieu avec lui.",a:["Dieu assouplit pour lui le fer : il fabrique des cottes de mailles (34:10-11).","Le Prophète a décrit son jeûne comme le meilleur : un jour sur deux (al-Bukhārī n° 1131)."],r:"2:251 ; 21:78-80 ; 34:10-11 ; 38:17-26",l:"Le pouvoir est une responsabilité ; le travail de ses mains est noble."},
+ {n:"Sulaymān",fr:"Salomon",ar:"سليمان",t:"Le roi qui parlait aux animaux",s:"Fils de Dāwūd, il hérite de la royauté et de la prophétie. Dieu lui soumet le vent, les djinns et lui apprend le langage des oiseaux. Il reste humble et reconnaissant : « Ceci est une faveur de mon Seigneur, pour m'éprouver : serai-je reconnaissant ou ingrat ? » (27:40).",a:["<strong>La fourmi</strong> : en traversant une vallée avec son armée, il entend une fourmi crier : « Fourmis, entrez dans vos demeures, que Sulaymān et ses troupes ne vous écrasent pas sans s'en rendre compte ! » Il sourit et remercie Dieu (27:18-19). La sourate 27 s'appelle « Les Fourmis ».","<strong>La huppe et la reine de Saba</strong> : la huppe, absente, revient avec une nouvelle : une reine et son peuple adorent le soleil. Sulaymān lui envoie une lettre commençant par « Au nom de Dieu, le Tout Miséricordieux » ; le trône de la reine est apporté « en un clin d'œil », et elle finit par se soumettre à Dieu (27:20-44).","<strong>Le palais de cristal</strong> : la reine croit voir de l'eau et relève sa robe ; c'était un sol de cristal (27:44).","<strong>Sa mort</strong> : il meurt debout, appuyé sur son bâton. Les djinns continuent de travailler, croyant qu'il les surveille, jusqu'à ce qu'un ver ronge le bâton et qu'il tombe (34:14). Preuve que les djinns ne connaissent pas l'invisible."],r:"21:78-82 ; 27:15-44 ; 34:12-14 ; 38:30-40",l:"La puissance et le savoir sont des épreuves de reconnaissance."},
+ {n:"Ayyūb",fr:"Job",ar:"أيوب",t:"Le modèle de patience",s:"Éprouvé par la perte de ses biens, de ses enfants et par une longue maladie, il ne se plaint qu'à Dieu : « Le mal m'a touché, et Tu es le plus miséricordieux des miséricordieux » (21:83). Dieu le guérit et lui rend sa famille au double.",a:["Dieu lui dit de frapper le sol du pied : une source jaillit pour qu'il s'y lave et y boive (38:42).","Selon les commentateurs, il avait juré de frapper sa femme ; Dieu lui permit de tenir son serment avec une simple botte de brindilles (38:44)."],r:"21:83-84 ; 38:41-44",l:"La patience (ṣabr) dans l'épreuve, sans désespérer de Dieu."},
+ {n:"Yūnus",fr:"Jonas",ar:"يونس",t:"L'homme du poisson",s:"Découragé par son peuple, il part sans attendre l'ordre de Dieu et monte sur un navire. Tiré au sort, il est jeté à la mer et avalé par un grand poisson. Dans les ténèbres, il invoque Dieu ; il est rejeté sur le rivage et retourne vers son peuple, qui avait cru entre-temps.",a:["Son invocation dans le ventre du poisson : « Lā ilāha illā anta, subḥānaka, innī kuntu mina ẓ-ẓālimīn » (Pas de divinité à part Toi, gloire à Toi, j'ai été parmi les injustes) (21:87). Le Prophète a dit que tout musulman qui l'invoque ainsi est exaucé (al-Tirmidhī n° 3505).","Son peuple (Ninive, selon la tradition) est le seul peuple du Coran à avoir cru en voyant venir le châtiment, et à avoir été épargné (10:98)."],r:"10:98 ; 21:87-88 ; 37:139-148 ; 68:48-50",l:"Ne pas désespérer, et revenir vers Dieu même du fond des ténèbres."},
+ {n:"ʿĪsā",fr:"Jésus",ar:"عيسى",t:"Le Messie, fils de Marie",s:"Né de la vierge Maryam (Marie), sans père, par la parole de Dieu. Il accomplit des miracles par la permission de Dieu : guérir l'aveugle et le lépreux, ressusciter des morts. Il reçoit l'Injīl (l'Évangile). Le Coran affirme qu'il n'a été ni tué ni crucifié, mais élevé vers Dieu (4:157-158).",a:["Bébé, dans son berceau, il parle pour défendre sa mère : « Je suis le serviteur de Dieu. Il m'a donné le Livre et m'a fait prophète » (19:29-30).","Il façonne un oiseau d'argile qui s'envole, par la permission de Dieu (3:49).","À la demande des apôtres, une table servie descend du ciel (5:112-115) : c'est le nom de la sourate 5."],r:"3:42-59 ; 4:157-158 ; 5:110-118 ; 19:16-36",l:"Un grand prophète, serviteur de Dieu ; pour l'islam, il n'est pas Dieu ni fils de Dieu."},
+ {n:"Muḥammad",ar:"محمد",t:"Le sceau des prophètes",s:"Né à La Mecque vers 570, il reçoit la révélation à 40 ans. Après 13 ans de prédication à La Mecque et 10 ans à Médine, il meurt en 632. Voir l'onglet Histoire pour sa vie.",a:["Avant la révélation, les Mecquois l'appelaient <em>al-Amīn</em>, « le digne de confiance », et lui confiaient leurs biens.","Lors de la reconstruction de la Kaaba, les clans se disputaient l'honneur de replacer la Pierre noire. Il la posa sur un manteau et fit porter chaque coin par un chef de clan, puis la plaça lui-même.","Le Voyage nocturne (<em>Isrāʾ</em>) de La Mecque à Jérusalem, puis l'Ascension (<em>Miʿrāj</em>), au cours de laquelle les cinq prières furent prescrites (17:1 ; al-Bukhārī n° 349)."],r:"33:40 ; 17:1 ; 68:4",l:"« Tu es certes d'une moralité éminente » (68:4)."}
+];
+var LIST25="Adam, Idrīs (Hénoch ?), Nūḥ (Noé), Hūd, Ṣāliḥ, Ibrāhīm (Abraham), Lūṭ (Loth), Ismāʿīl (Ismaël), Isḥāq (Isaac), Yaʿqūb (Jacob), Yūsuf (Joseph), Ayyūb (Job), Shuʿayb, Mūsā (Moïse), Hārūn (Aaron), Dhū l-Kifl, Dāwūd (David), Sulaymān (Salomon), Ilyās (Élie), al-Yasaʿ (Élisée), Yūnus (Jonas), Zakariyyā (Zacharie), Yaḥyā (Jean-Baptiste), ʿĪsā (Jésus), Muḥammad.";
+$("#prList").textContent=LIST25;
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯʿʾ'ʿʾ-]/g,"")}
+var ALIAS={"Sulaymān":"souleymane soulaymane suleyman","Mūsā":"moussa","Ibrāhīm":"brahim","Yūsuf":"youssouf yousouf","ʿĪsā":"issa aissa","Nūḥ":"nouh","Dāwūd":"daouda daoud","Yūnus":"younous","Ayyūb":"ayoub","Muḥammad":"mohamed mouhammad"};
+function renderPR(){
+  var q=norm($("#prSearch").value.trim());
+  var list=PR.filter(function(p){return !q||norm(p.n+" "+(p.fr||"")+" "+p.t+" "+(ALIAS[p.n]||"")).indexOf(q)>-1});
+  $("#prophetes").innerHTML=list.map(function(p){return '<article class="card prophet"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="kicker">'+esc(p.t)+'</div><h3 style="margin:0">'+esc(p.n)+(p.fr?' <span class="muted" style="font-weight:400">('+esc(p.fr)+')</span>':'')+'</h3></div><span class="ar" style="font-size:1.6rem;line-height:1">'+p.ar+'</span></div><p class="small" style="margin-top:8px">'+p.s+'</p><details><summary>Anecdotes ('+p.a.length+')</summary><ul class="small">'+p.a.map(function(a){return '<li>'+a+'</li>'}).join("")+'</ul></details><div class="retenir small" style="margin-top:8px"><strong>Leçon :</strong> '+esc(p.l)+'</div><p class="small muted" style="margin:8px 0 0">Coran '+esc(p.r)+'</p></article>'}).join("")||'<p class="muted">Aucun prophète ne correspond.</p>';
+}
+$("#prSearch").addEventListener("input",renderPR);renderPR();
 })();
 </script>
 </body>

@@ -1,6 +1,6 @@
 # Découvrir l'islam
 
-*Application web pédagogique pour comprendre l'islam : croyances, pratiques, histoire, Coran, leçons, quiz, résumés, visuels et faits.*
+*Application web pédagogique pour comprendre l'islam : croyances, rites, Coran expliqué, mémorisation, prophètes, histoire, leçons, quiz, résumés, visuels et faits.*
 
 Conçue par Mamour.
 
@@ -14,11 +14,14 @@ Cette application a une **visée pédagogique et descriptive**. Elle présente l
 |---|---|---|
 | Accueil | `#accueil` | Présentation, repères chiffrés, accès aux sections |
 | Comprendre | `#comprendre` | 5 piliers de l'islam, 6 piliers de la foi, sources, courants, vie religieuse, glossaire |
-| Histoire | `#histoire` | Barres des grandes périodes et frise chronologique filtrable (570 à aujourd'hui) |
-| Coran | `#coran` | Structure, compilation, lectures, Al-Fātiḥa et Al-Ikhlāṣ en arabe et en français, versets clés, tableau des 114 sourates avec recherche et filtre |
+| Rites | `#rites` | Les 5 statuts (obligatoire, recommandé…), petite et grande ablution, ablution sèche, prière pas à pas, oublis dans la prière ; obligations comparées des 4 écoles ; moyens mnémotechniques |
+| Coran | `#coran` | Structure, compilation, versets clés, 14 sourates expliquées (arabe, translittération, traduction, explication, contexte de révélation), tableau des 114 sourates |
+| Mémoriser | `#memoriser` | 10 techniques de mémorisation, programme « nouveau, récent, ancien », entraîneur : lecture, premier mot, mots masqués, verset suivant, compteur de récitations |
+| Prophètes | `#prophetes` | 13 récits (Adam, Nūḥ, Hūd, Ṣāliḥ, Ibrāhīm, Yūsuf, Mūsā, Dāwūd, Sulaymān, Ayyūb, Yūnus, ʿĪsā, Muḥammad) avec anecdotes et références, liste des 25 prophètes |
+| Histoire | `#histoire` | Grandes périodes et frise filtrable de 570 à aujourd'hui, dont l'islam en Afrique de l'Ouest et au Sénégal |
 | Leçons | `#lecons` | 8 leçons courtes avec « À retenir », progression mémorisée |
-| Quiz | `#quiz` | 25 questions en 4 thèmes, correction expliquée, meilleur score |
-| Résumés | `#resumes` | 6 fiches synthèse imprimables et 12 cartes mémoire |
+| Quiz | `#quiz` | 48 questions en 6 thèmes (bases, rites, Coran, prophètes, histoire, pratique), correction expliquée, meilleur score |
+| Résumés | `#resumes` | 10 fiches synthèse imprimables (dont ablutions, prière, statuts, islam au Sénégal) et 20 cartes mémoire |
 | Visuels | `#visuels` | Infographies : piliers, prières, étapes du Hajj, sourates par période, dynasties |
 | Faits | `#faits` | 15 faits sourcés, tirage au hasard |
 
@@ -62,7 +65,9 @@ Puis activer **Settings → Pages** comme ci-dessus.
 
 - Le Coran, édition dite « du Caire » (1924) pour la numérotation (114 sourates, 6 236 versets) et le classement mecquois / médinois.
 - Traductions françaises du sens : Muhammad Hamidullah ; Denise Masson. Vérification conseillée sur [quran.com](https://quran.com/fr) ou [tanzil.net](https://tanzil.net).
-- Hadiths : *Ṣaḥīḥ* d'al-Bukhārī et *Ṣaḥīḥ* de Muslim.
+- Hadiths : *Ṣaḥīḥ* d'al-Bukhārī et *Ṣaḥīḥ* de Muslim ; *Jāmiʿ* d'al-Tirmidhī.
+- Droit (fiqh) : al-Akhḍarī, *Mukhtaṣar* ; Ibn ʿĀshir, *al-Murshid al-muʿīn* (école malikite) ; ʿAbd al-Raḥmān al-Jazīrī, *al-Fiqh ʿalā l-madhāhib al-arbaʿa* (comparaison des écoles).
+- Exégèse : Ibn Kathīr, *Tafsīr* et *Qiṣaṣ al-anbiyāʾ* ; al-Ṭabarī, *Tafsīr* ; al-Wāḥidī, *Asbāb al-nuzūl*.
 - *Encyclopaedia of Islam*, Brill.
 - Pew Research Center : *The Future of the Global Muslim Population* (2011), *The Changing Global Religious Landscape* (2017).
 - Hugh Kennedy, *The Prophet and the Age of the Caliphates*.
@@ -75,8 +80,12 @@ Puis activer **Settings → Pages** comme ci-dessus.
 - Les pourcentages (sunnites, chiites) et effectifs sont des estimations.
 - Le classement mecquois / médinois de certaines sourates fait débat entre savants.
 - Les traductions sont des traductions du sens, rédigées d'après les traductions de référence ; elles ne reproduisent pas mot pour mot une traduction publiée.
+- Le module Rites suit d'abord l'école malikite et signale les principales divergences ; il ne remplace pas l'avis d'un imam ou d'un enseignant pour une question personnelle.
+- Le texte arabe des sourates (lecture de Ḥafṣ) doit être vérifié sur un mushaf ; les translittérations sont simplifiées et ne remplacent pas l'écoute d'un récitateur.
+- Les contextes de révélation viennent de récits dont l'authenticité varie ; les divergences sont indiquées.
 - Les polices (Amiri, Inter, Fraunces) viennent de Google Fonts ; hors ligne, des polices du système les remplacent.
 
 ## Historique des versions
 
-- **1.0** (décembre 2026) : première version, 9 onglets.
+- **1.0** (2 décembre 2026) : première version, 9 onglets.
+- **1.1** (3 décembre 2026) : onglets Rites, Mémoriser et Prophètes ; sourates expliquées ; histoire de l'islam en Afrique de l'Ouest ; quiz, fiches et cartes enrichis.
